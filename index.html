@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Revision – Chapters 2, 3, 5 & 6</title>
+<meta name="theme-color" content="#231a6b">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231a6b'/%3E%3Crect x='15' y='15' width='40' height='40' rx='9' fill='%23ff5a5f'/%3E%3Crect x='9' y='9' width='40' height='40' rx='9' fill='%23ffd23f'/%3E%3Ctext x='29' y='38' font-family='Arial Black%2CArial%2Csans-serif' font-weight='900' font-size='22' text-anchor='middle' fill='%23231a6b'%3EJS%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231a6b'/%3E%3Crect x='15' y='15' width='40' height='40' rx='9' fill='%23ff5a5f'/%3E%3Crect x='9' y='9' width='40' height='40' rx='9' fill='%23ffd23f'/%3E%3Ctext x='29' y='38' font-family='Arial Black%2CArial%2Csans-serif' font-weight='900' font-size='22' text-anchor='middle' fill='%23231a6b'%3EJS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="glyphs"><i>{ }</i><i>//</i><i>;</i><i>&lt;/&gt;</i><i>===</i><i>( )</i></div>
+  <div class="title"><div class="logo">JS</div><h1>JavaScript Revision</h1></div>
+  <p>Review 1–3 · Calculations &amp; Strings · Variables · If statement · If-else</p>
+  <span id="total">Score: 0 / 0</span><div class="progress"><i id="bar"></i></div>
+</header>
+<nav id="tabs">
+  <button data-t="ch1" class="on">1 · Introduction</button>
+  <button data-t="c2">2 · Calculations &amp; Strings</button>
+  <button data-t="c3">3 · Variables</button>
+  <button data-t="c1">Review 1–3</button>
+  <button data-t="c5">5 · If statement</button>
+  <button data-t="c6">6 · If-else</button>
+  <button data-t="c7">7 · Else if</button>
+  <button data-t="r5">Review 5–7</button>
+  <button data-t="c9">9 · Logical operators</button>
+  <button data-t="c10">10 · Loops (for)</button>
+  <button data-t="r9">Review 9–10</button>
+  <button data-t="c12">12 · Functions</button>
+  <button data-t="c13">13 · Functions (2)</button>
+  <button data-t="r12">Review 12–13</button>
+  <button data-t="c15">15 · Types</button>
+  <button data-t="c16">16 · Arrays</button>
+  <button data-t="r15">Review 15–16</button>
+</nav>
+<main>
+
+<section id="ch1" class="on">
+  <h2>Chapter 1: Introduction to Programming</h2>
+  <h3>What is programming?</h3>
+  <div class="card">A <b>program</b> is a list of instructions that a computer follows <b>in order, from top to bottom</b>. <b>Programming</b> means writing those instructions. A computer does exactly what you tell it, nothing more and nothing less, so the instructions must be clear and correct. Games, apps, websites and calculators are all made of programs.</div>
+  <div class="card tip">Instructions are written in a <b>programming language</b>. In this course we use <b>JavaScript</b>, the language that makes websites interactive.</div>
+  <h3>The editor and the console</h3>
+  <table><tr><th>Part</th><th>What it is for</th></tr>
+  <tr><td>Editor</td><td>The area where you type your code</td></tr>
+  <tr><td>Run button</td><td>Tells the computer to carry out your code</td></tr>
+  <tr><td>Console</td><td>The screen area where the output of your program appears</td></tr></table>
+<pre>console.log("Hello, world!");</pre>
+  <div class="console">Hello, world!</div>
+  <div class="card"><code>console.log( )</code> sends whatever is inside the brackets to the console. Text goes in quotes. End each instruction with a semicolon <code>;</code>.</div>
+  <h3>Comments</h3>
+<pre>// This is a one-line comment
+console.log("Comments are not printed");
+
+/* This comment
+   uses several lines */</pre>
+  <div class="card">A <b>comment</b> is a note for people. The computer ignores it. Use <code>//</code> for one line and <code>/* ... */</code> for many lines. Good comments explain what the code is for.</div>
+  <h3>Comment out</h3>
+  <div class="card tip"><b>Commenting out</b> means putting <code>//</code> in front of a line of code so it does not run. The code is not deleted, so you can switch it back on later. Programmers use it to test a program.</div>
+<pre>console.log("First");
+// console.log("Second");   ← commented out, not run
+console.log("Third");</pre>
+  <div class="console">First  |  Third</div>
+  <div class="card warn"><b>Common mistakes</b><br>• JavaScript is case-sensitive: <code>Console.log</code> or <code>console.Log</code> will not work.<br>• Missing quotes, brackets <code>( )</code> or the closing <code>"</code>.<br>• Mixing up a comment (a note) with code (an instruction).<br>• Expecting the lines to run in a different order. They run top to bottom.</div>
+  <div class="try"><b>Try it: comment out</b><p class="hint">Tick a line to comment it out, then press Run.</p>
+    <div id="co"></div><pre id="coCode"></pre><button class="btn" id="coRun">Run</button><div class="console" id="coOut"></div></div>
+  <h3>Using the editor</h3>
+  <div class="card">The black screen where you type a program is called a <b>text editor</b> (or just the <b>editor</b>). Programs are written in a <b>programming language</b>, not in ordinary letters. If you only type <code>Hello</code>, the computer does not understand it. You must type:</div>
+<pre>console.log("Hello");</pre>
+  <div class="console">Hello</div>
+  <div class="card tip"><b>Copy and paste:</b> 1. Click the Copy icon. 2. Click where you want to paste. 3. Press <code>Ctrl</code> + <code>V</code>. Typing symbols is hard at first, but you get used to it.</div>
+
+  <h3>Console and errors</h3>
+  <div class="card">Showing something on the console is called <b>output</b>. Characters enclosed in <code>" "</code> (double quotation marks) are output to the console without the quotes. If the program has a mistake, even one missing character or symbol, the computer cannot run it and an <b>error</b> is displayed. Do not worry: you can fix an error by changing the program.</div>
+<pre>console.log("See you tomorrow);    // error: the closing " is missing
+console.log("See you tomorrow");   // correct</pre>
+  <div class="card tip"><b>The semicolon ;</b> at the end of an instruction works like the full stop at the end of a sentence. JavaScript can run without it, but we always write it so the program is easy to read.</div>
+
+  <h3>Comments: leaving a note</h3>
+<pre>When executed, the text is output to the console.   // error! normal sentence
+//When executed, the text is output to the console. // correct: a comment
+console.log("Hello");</pre>
+  <div class="card">A normal sentence written in a program causes an error, because the computer only understands the programming language. Put <b>two slashes <code>//</code> at the beginning of the line</b> and the computer skips it. Leaving a note like this is called <b>commenting</b>. It helps when a program gets long and complex.</div>
+
+  <h3>Comment out: stop a line from running</h3>
+<pre>console.log("Saury");
+//console.log("Apple");     // commented out: skipped for now
+console.log("Bonito");</pre>
+  <div class="console">Saury  |  Bonito</div>
+  <div class="card tip">Adding <code>//</code> at the beginning of a program line <b>temporarily prevents</b> it from being executed. This is called <b>commenting out</b>. Remove the <code>//</code> and the line works again.</div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex0"></div>
+  <h3>Practice questions</h3><div id="q-ch1"></div>
+</section>
+
+<section id="c1">
+  <h2>Lesson 1 Review: Lessons 1 to 3</h2>
+  <div class="card">A quick recap of comments, text output, calculations and variables. Do the three “Let’s try” coding tasks, then answer the questions. A good target is <b>7 out of 8</b> or better.</div>
+
+  <h3>1. Comments and text output</h3>
+<pre>// This is a comment: JavaScript ignores it
+console.log("Good evening");</pre>
+  <div class="console">Good evening</div>
+  <div class="card">A <b>comment</b> starts with <code>//</code> and is a note for people. It is not run and not printed. To print characters, use <code>console.log("characters");</code> and do not forget the quotes, the brackets and the semicolon.</div>
+
+  <h3>2. Text and a calculation in one line</h3>
+<pre>console.log("Bread and coffee for " + (200 + 150) + " codycoins");</pre>
+  <div class="console">Bread and coffee for 350 codycoins</div>
+  <div class="card tip">Text is joined with <code>+</code>. The calculation goes in brackets without quotes, so the computer works it out (200 + 150 = 350).</div>
+
+  <h3>3. Operators used in a program</h3>
+  <table><tr><th>Job</th><th>Math symbol</th><th>JavaScript</th><th>Example</th></tr>
+  <tr><td>Add</td><td>+</td><td><code>+</code></td><td><code>console.log(100 + 50);</code> → 150</td></tr>
+  <tr><td>Subtract</td><td>−</td><td><code>-</code></td><td><code>console.log(100 - 50);</code> → 50</td></tr>
+  <tr><td>Multiply</td><td>×</td><td><code>*</code> (asterisk)</td><td><code>console.log(100 * 50);</code> → 5000</td></tr>
+  <tr><td>Divide</td><td>÷</td><td><code>/</code> (slash)</td><td><code>console.log(100 / 50);</code> → 2</td></tr></table>
+
+  <h3>4. Summary of variables</h3>
+<pre>let variableName;               // declare a variable
+variableName = value;           // assign a value to it
+console.log(variableName);      // output its value</pre>
+
+  <h3>Let’s try! Code it yourself</h3>
+  <p class="hint">Type in the editor, press Run, and the page checks your output. Use “Show hint” if you are stuck.</p>
+  <div id="ex"></div>
+
+  <h3>Practice questions</h3><div id="q-c1"></div>
+</section>
+
+<section id="c2">
+  <h2>Chapter 2: Calculations and Strings</h2>
+  <div class="card"><b>console.log()</b> prints things on the console. Text (a <b>string</b>) goes inside quotes <code>" "</code>. Numbers and formulas do not need quotes.</div>
+<pre>console.log("Hello");   // text
+console.log(7 + 3);     // a formula
+console.log("7 + 3");   // just text, not calculated!</pre>
+  <div class="console">Hello  |  10  |  7 + 3</div>
+  <h3>Calculation symbols</h3>
+  <table><tr><th>Symbol</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+  <tr><td>+</td><td>add</td><td>6 + 2</td><td>8</td></tr>
+  <tr><td>-</td><td>subtract</td><td>6 - 2</td><td>4</td></tr>
+  <tr><td>*</td><td>multiply</td><td>6 * 2</td><td>12</td></tr>
+  <tr><td>/</td><td>divide</td><td>6 / 2</td><td>3</td></tr>
+  <tr><td>%</td><td>remainder</td><td>7 % 3</td><td>1</td></tr></table>
+  <div class="card tip"><b>Remember:</b> <code>*</code> and <code>/</code> happen before <code>+</code> and <code>-</code>. Brackets <code>( )</code> go first. So <code>2 + 3 * 4</code> is 14, but <code>(2 + 3) * 4</code> is 20.</div>
+  <div class="card tip"><b>Joining strings:</b> <code>+</code> between two strings joins them. <code>"5" + "3"</code> gives <code>53</code>, but <code>5 + 3</code> gives <code>8</code>.</div>
+
+  <div class="try"><b>Try it: calculator</b><br>
+    <input id="a" type="number" value="7"> <select id="op"><option>+</option><option>-</option><option>*</option><option>/</option><option>%</option></select> <input id="b" type="number" value="3">
+    <button class="btn" id="calc">Run</button>
+    <pre id="calcCode">console.log(7 + 3);</pre><div class="console" id="calcOut"></div></div>
+  <div class="try"><b>Try it: join strings</b><br>
+    <input class="w" id="s1" value="Hello"> + <input class="w" id="s2" value="World">
+    <button class="btn" id="join">Run</button><div class="console" id="joinOut"></div></div>
+
+  <h3>Key terms</h3>
+<table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Console</td><td>The place where output appears</td></tr><tr><td>String</td><td>Text written inside quotes</td></tr><tr><td>Number</td><td>A value you can calculate with</td></tr><tr><td>Operator</td><td>A symbol such as + - * / %</td></tr><tr><td>Expression</td><td>A formula JavaScript works out, like 2 + 3</td></tr></table>
+<h3>Worked examples</h3>
+<pre>console.log(10 - 2 * 3);   // 2*3 = 6, then 10-6 = 4
+console.log((10 - 2) * 3); // brackets first: 8*3 = 24
+console.log("Age: " + 12); // Age: 12  (text + number joins)
+console.log(17 % 5);       // 17 = 3 x 5 + 2, so the remainder is 2</pre>
+<div class="card warn"><b>Common mistakes</b><br>• Forgetting quotes: <code>console.log(Hello)</code> causes an error.<br>• Using <code>x</code> to multiply. Always use <code>*</code>.<br>• Forgetting that <code>"5" + "3"</code> joins text instead of adding.<br>• Dividing by 0 gives <code>Infinity</code>.</div>
+  <h3>Calculation methods</h3>
+  <div class="card">Addition, subtraction, multiplication and division are the <b>four basic arithmetic operations</b>. The symbols used in calculations, such as <code>+</code> and <code>*</code>, are called <b>operators</b>. Write the formula inside the brackets of <code>console.log( )</code> with <b>no quotes</b>, and the computer prints the result.</div>
+<pre>console.log(432 + 345);   // 777
+console.log(100 - 50);    // 50
+console.log(5 * 6);       // 30  (use * and not x)
+console.log(10 / 5);      // 2   (use / and not ÷)</pre>
+  <div class="card warn">In maths we write × and ÷, but in programs we must use <code>*</code> (asterisk) for multiplication and <code>/</code> (slash) for division.</div>
+  <div class="card tip">Computers solve huge calculations in a split second. <code>console.log(10000000000 * 10000000000);</code> prints <code>100000000000000000000</code>, a number a normal calculator cannot show.</div>
+
+  <h3>Connecting characters and calculation formulas</h3>
+<pre>console.log("Set of 2 coffees " + (250 * 2) + " codycoins");</pre>
+  <div class="console">Set of 2 coffees 500 codycoins</div>
+  <div class="card"><b>Point: three steps</b><br>1. Enclose characters in <code>" "</code> (double quotation marks).<br>2. Enclose the calculation formula in <code>( )</code> (parentheses).<br>3. Use <code>+</code> (plus) to connect the characters and the formula.</div>
+  <div class="card tip"><b>Why brackets?</b> The part inside <code>( )</code> has the highest priority, so it is calculated first.<br><code>console.log("100 + 200" + " is " + (100 + 200));</code> prints <code>100 + 200 is 300</code>.</div>
+  <div class="card warn"><b>No brackets, wrong answer:</b> <code>console.log("Total " + 100 + 200);</code> prints <code>Total 100200</code> because <code>+</code> keeps joining text. With brackets, <code>"Total " + (100 + 200)</code> prints <code>Total 300</code>.</div>
+<pre>console.log("Today's recommendation is " + "soup.");   // characters + characters
+console.log("Limited to " + 10 + " servings.");        // characters + a number</pre>
+  <div class="try"><b>Try it: café price builder</b><br>
+    <select id="cfItem" style="width:auto"><option value="coffee|250">Cup of coffee (250)</option><option value="muffin|320">Muffin (320)</option></select>
+    <label>How many?</label><input id="cfQty" type="number" min="1" value="2"><button class="btn" id="cfRun">Build</button>
+    <pre id="cfCode">console.log("2 coffee " + (250 * 2) + " codycoins");</pre><div class="console" id="cfOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <p class="hint">These tasks come from the Calculation methods and Consolidation lessons. The unit of money is “codycoins”.</p>
+  <div id="ex3"></div>
+  <h3>Practice questions</h3><div id="q-c2"></div>
+</section>
+
+<section id="c3">
+  <h2>Chapter 3: Variables</h2>
+  <div class="card">A <b>variable</b> is a named box that stores a value. Three steps:<br>
+  <b>Declaration</b> – make the box: <code>let score;</code><br>
+  <b>Assignment</b> – put a value in it: <code>score = 10;</code><br>
+  <b>Reassignment</b> – replace the value: <code>score = 15;</code></div>
+<pre>let age = 12;          // declare + assign together
+console.log(age);      // 12
+age = 13;              // reassign (no 'let' again!)
+console.log(age + 1);  // 14</pre>
+  <div class="card tip"><b>Rules:</b> names cannot start with a number or have spaces; <code>name</code> and <code>Name</code> are different; use clear names like <code>totalPrice</code>. Do not put quotes around a variable name when printing it: <code>console.log(age)</code> prints 12, but <code>console.log("age")</code> prints the word age.</div>
+  <div class="try"><b>Try it: the variable box</b><br>
+    <pre id="varCode">let x = 5;</pre>
+    <span class="box" id="xBox">5</span><br>
+    <button class="btn" data-v="set10">x = 10;</button>
+    <button class="btn" data-v="add">x = x + 1;</button>
+    <button class="btn" data-v="dbl">x = x * 2;</button>
+    <button class="btn" data-v="reset">Start again</button>
+    <div class="console" id="varOut"></div></div>
+  <h3>Key terms</h3>
+<table><tr><th>Term</th><th>Meaning</th><th>Example</th></tr><tr><td>Declaration</td><td>Create the variable</td><td><code>let price;</code></td></tr><tr><td>Assignment</td><td>Store the first value</td><td><code>price = 20;</code></td></tr><tr><td>Reassignment</td><td>Replace the value</td><td><code>price = 25;</code></td></tr><tr><td>Initialisation</td><td>Declare + assign together</td><td><code>let price = 20;</code></td></tr></table>
+<h3>Worked example: follow the value</h3>
+<pre>let coins = 5;        // coins is 5
+coins = coins + 3;    // 5 + 3 = 8, so coins is 8
+let bonus = coins;    // bonus is 8 (a copy)
+coins = 1;            // coins is 1, bonus is still 8
+console.log("Coins: " + coins);   // Coins: 1</pre>
+<div class="card tip"><b>Extra:</b> <code>const</code> makes a variable that cannot be reassigned, e.g. <code>const pi = 3.14;</code>. Use <code>let</code> when the value will change.</div>
+<div class="card warn"><b>Common mistakes</b><br>• Writing <code>let</code> twice for the same name.<br>• Putting quotes around a variable name when printing it.<br>• Using a variable before declaring it.<br>• Thinking <code>b = a</code> links them forever. It only copies the value at that moment.</div>
+  <h3>Variable practice</h3>
+  <div class="card">Variables can store <b>numbers</b> too, such as the number of fish caught or apples picked. Declare the variable, give it a first value, then keep adding to it.</div>
+<pre>let fish;
+fish = 0;            // first value
+fish = fish + 8;     // morning: 8 fish, so fish is 8
+fish = fish + 12;    // afternoon: 12 more, so fish is 20
+console.log(fish);   // 20</pre>
+  <div class="console">20</div>
+  <div class="card warn"><b>No double quotes</b> when you output a variable. <code>console.log(fish);</code> prints <code>20</code>, but <code>console.log("fish");</code> prints the word fish.</div>
+  <div class="card tip"><b>The first value can be any number</b>, not only 0. If your wallet already has 700 codycoins, start with <code>allowance = 700;</code>. Then <code>allowance = allowance + 1500;</code> makes it 2200.</div>
+<pre>let allowance;
+allowance = 700;
+allowance = allowance + 1500;   // 700 + 1500
+console.log(allowance);         // 2200</pre>
+  <h3>Summary: how to write variables</h3>
+  <table><tr><th>Step</th><th>Code</th><th>Example</th></tr>
+  <tr><td>Declare a variable</td><td><code>let variableName;</code></td><td><code>let apple;</code></td></tr>
+  <tr><td>Assign a value</td><td><code>variableName = value;</code></td><td><code>apple = 0;</code></td></tr>
+  <tr><td>Output the value</td><td><code>console.log(variableName);</code></td><td><code>console.log(apple);</code></td></tr></table>
+  <div class="try"><b>Try it: apple basket</b><p class="hint">The basket starts empty. Add apples and watch the code grow.</p>
+    <button class="btn" data-ap="5">+ 5 apples</button><button class="btn" data-ap="8">+ 8 apples</button><button class="btn alt" data-ap="0">Empty the basket</button>
+    <pre id="apCode"></pre><div class="console" id="apOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex4"></div>
+  <h3>Practice questions</h3><div id="q-c3"></div>
+</section>
+
+<section id="c5">
+  <h2>Chapter 5: If statement</h2>
+  <div class="card">An <b>if statement</b> runs code <b>only when</b> a condition is true. If it is false, JavaScript skips the code.</div>
+<pre>let score = 70;
+if (score >= 50) {
+  console.log("You passed!");
+}</pre>
+  <h3>Comparison operators</h3>
+  <table><tr><th>Symbol</th><th>Meaning</th><th>Symbol</th><th>Meaning</th></tr>
+  <tr><td>&gt;</td><td>greater than</td><td>===</td><td>equal to</td></tr>
+  <tr><td>&lt;</td><td>less than</td><td>!==</td><td>not equal to</td></tr>
+  <tr><td>&gt;=</td><td>greater or equal</td><td>&lt;=</td><td>less or equal</td></tr></table>
+  <div class="card tip"><b>Careful:</b> <code>=</code> stores a value, <code>===</code> compares two values. The condition goes in <code>( )</code> and the code goes in <code>{ }</code>.</div>
+  <div class="try"><b>Try it: score checker</b><br>
+    <pre>if (score &gt;= 50) { console.log("You passed!"); }</pre>
+    <label>score =</label><input id="sc" type="number" value="70"><button class="btn" id="scRun">Run</button>
+    <div class="console" id="scOut"></div></div>
+  <h3>Comparison results (score = 70)</h3>
+<table><tr><th>Condition</th><th>Result</th><th>Condition</th><th>Result</th></tr><tr><td>score &gt; 70</td><td>false</td><td>score &gt;= 70</td><td>true</td></tr><tr><td>score &lt; 100</td><td>true</td><td>score === 70</td><td>true</td></tr><tr><td>score !== 70</td><td>false</td><td>score &lt;= 50</td><td>false</td></tr></table>
+<h3>Worked examples</h3>
+<pre>let age = 15;
+if (age &gt;= 18) { console.log("Adult"); }   // false: skipped
+if (age &lt; 18)  { console.log("Student"); } // true: prints Student
+console.log(age === 15);                   // true</pre>
+<div class="card tip"><b>Strings too:</b> <code>if (word === "yes")</code> checks whether the text is exactly yes.</div>
+<div class="card warn"><b>Common mistakes</b><br>• Using <code>=</code> instead of <code>===</code> in a condition.<br>• Writing <code>if (x &gt; 5);</code> with a semicolon after the brackets.<br>• Forgetting the <code>{ }</code> or the <code>( )</code>.<br>• Expecting output when the condition is false. Nothing happens.</div>
+  <h3>Writing a variable in one line</h3>
+  <div class="card">You can <b>declare a variable and assign its first value on one line</b>. This is shorter and easier to read than two lines.</div>
+  <table><tr><th>Two lines</th><th>One line</th></tr><tr><td><code>let fish;</code><br><code>fish = 0;</code></td><td><code>let fish = 0;</code></td></tr></table>
+<pre>let fish = 0;        // declare + first value, in one line
+fish = fish + 5;     // later changes: no 'let' needed
+console.log(fish);   // 5</pre>
+  <div class="tip">You only leave out <code>let</code> when you are <b>assigning again</b>. The first value is written right after declaring: <code>let variableName = value;</code></div>
+
+  <h3>The if statement: conditional branching</h3>
+  <div class="card"><b>Conditional branching</b> means doing something <b>only when a certain condition is met</b>: “If …, then do …”. Rick’s mum promised: <i>if</i> he scores 100 in science, <i>then</i> his allowance goes up.</div>
+<pre>let science = 100;
+if (science === 100) { console.log("Increased allowance!"); }</pre>
+  <div class="console">Increased allowance!</div>
+  <table><tr><th>Part</th><th>Written in</th><th>Example</th></tr>
+  <tr><td>Conditional expression (the “if …” part)</td><td><code>( )</code> parentheses</td><td><code>(science === 100)</code></td></tr>
+  <tr><td>Processing (the “then do …” part)</td><td><code>{ }</code> curly brackets</td><td><code>{ console.log("Increased allowance!"); }</code></td></tr></table>
+  <div class="card warn"><b><code>=</code> or <code>===</code>?</b> A single <code>=</code> <b>assigns</b> a value (<code>let science = 100;</code>). Three <code>===</code> <b>compare</b> two values (<code>science === 100</code> asks “is science the same as 100?”). The meaning depends on how many equal signs you write.</div>
+
+  <h3>How an if statement works</h3>
+  <div class="card">A conditional expression is either <b>true</b> or <b>false</b>. You can see the result by printing it:</div>
+<pre>let science = 100;
+console.log(science === 100);   // true  (the values are the same)
+
+let math = 80;
+console.log(math === 100);      // false (the values are different)</pre>
+  <div class="card tip"><b>Key rule:</b> an if statement executes its processing <b>only when the conditional expression is true</b>. If it is false, the processing is not executed and nothing is output.<br><code>if ( conditional expression ) { processing to be executed }</code></div>
+  <div class="try"><b>Try it: conditional expression tester</b><br>
+    <pre>let science = <span id="tsV">100</span>;
+console.log(science === 100);
+if (science === 100) { console.log("Increased allowance!"); }</pre>
+    <label>science =</label><input id="ts" type="number" value="100"><button class="btn" id="tsRun">Run</button>
+    <div class="console" id="tsOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex5"></div>
+  <h3>Practice questions</h3><div id="q-c5"></div>
+</section>
+
+<section id="c6">
+  <h2>Chapter 6: If-else statements</h2>
+  <div class="card">If the condition is true, run process A. <b>Otherwise</b> (<code>else</code>), run process B. Exactly one of the two always runs.</div>
+<pre>let n = 7;
+if (n % 2 === 0) {
+  console.log("Even");
+} else {
+  console.log("Odd");
+}</pre>
+  <div class="card tip"><b>Tip:</b> <code>else</code> has no condition and no brackets, just <code>{ }</code>. Use <code>n % 2 === 0</code> to test for even numbers (remainder 0 when divided by 2).</div>
+  <div class="try"><b>Try it: even or odd?</b><br>
+    <label>n =</label><input id="n" type="number" value="7"><button class="btn" id="nRun">Run</button>
+    <pre id="ifBox">if (n % 2 === 0) {
+  console.log("Even");   <span id="pA"></span>
+} else {
+  console.log("Odd");    <span id="pB"></span>
+}</pre><div class="console" id="nOut"></div></div>
+  <h3>How it flows</h3>
+<pre>Check the condition
+   |-- true  → run the IF block
+   |-- false → run the ELSE block
+Then continue with the rest of the program</pre>
+<h3>Worked examples</h3>
+<pre>let temp = 15;
+if (temp &gt; 20) { console.log("Hot"); }
+else { console.log("Cool"); }          // 15 &gt; 20 is false: Cool
+
+let mark = 50;
+if (mark &gt;= 50) { console.log("Pass"); }
+else { console.log("Fail"); }          // 50 &gt;= 50 is true: Pass</pre>
+<div class="card tip"><b>Remember:</b> <code>%</code> checks divisibility. <code>n % 2 === 0</code> means even, <code>n % 5 === 0</code> means n is in the 5 times table.</div>
+<div class="card warn"><b>Common mistakes</b><br>• Writing a condition after else: <code>else (x &gt; 5)</code>.<br>• Putting <code>;</code> before <code>else</code>.<br>• Using <code>else</code> without an <code>if</code>.<br>• Using two separate ifs when you need if-else, so both can run.</div>
+  <h3>Writing the if-else statement</h3>
+<pre>let science = 60;
+if (science === 100) { console.log("Increased allowance!"); }
+else { console.log("Weeding the garden"); }</pre>
+  <div class="console">Weeding the garden</div>
+  <div class="card">An <b>if</b> statement only does something when the condition is true. Adding <b>else</b> lets you also decide what to do <b>when the condition is false</b>. Together they are an <b>if-else statement</b>. Write the process to run after <code>else</code> inside its own <code>{ }</code>.</div>
+<pre>if ( conditional expression ) { processing if TRUE }
+else { processing if FALSE }</pre>
+  <div class="card tip">Exactly one of the two blocks runs. Take care with the curly brackets: it is easy to misplace them.</div>
+<pre>let egg = 10;
+if (egg === 0) { console.log("Let's go buy some."); }
+else { console.log("I still have some."); }   // egg is 10, so this runs</pre>
+<pre>let num = 777;
+if (num === 777) { console.log("lucky"); }
+else { console.log("better luck next time"); }</pre>
+
+  <h3>Comparison operators</h3>
+  <div class="card">An <b>operator</b> is a symbol used in a calculation. <b>Comparison operators</b> compare the size of the left and right values. They are the “special moves” of if statements.</div>
+  <table><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Includes the number itself?</th></tr>
+  <tr><td><code>A === B</code></td><td>A is the same as B</td><td><code>science === 100</code></td><td>yes</td></tr>
+  <tr><td><code>A &gt; B</code></td><td>A is greater than B</td><td><code>height &gt; 130</code></td><td>no</td></tr>
+  <tr><td><code>A &lt; B</code></td><td>A is less than B</td><td><code>height &lt; 80</code></td><td>no</td></tr>
+  <tr><td><code>A &gt;= B</code></td><td>A is greater than or equal to B</td><td><code>word &gt;= 70</code></td><td>yes</td></tr>
+  <tr><td><code>A &lt;= B</code></td><td>A is less than or equal to B</td><td><code>math &lt;= 50</code></td><td>yes</td></tr></table>
+<pre>let math = 30;
+if (math &lt;= 50) { console.log("Add homework"); }
+else { console.log("No homework"); }     // 30 &lt;= 50 is true
+
+let word = 50;
+if (word &gt;= 70) { console.log("pass"); }
+else { console.log("fail"); }            // 50 &gt;= 70 is false</pre>
+  <div class="card warn"><b>Watch the direction and the “=”.</b> Write <code>&lt;=</code> and <code>&gt;=</code> with the arrow first. <code>=&lt;</code> is wrong. <code>&gt;</code> does <b>not</b> include the number, but <code>&gt;=</code> does. “Taller than 130 cm” means 130 itself is <i>not</i> allowed, so use <code>&gt; 130</code>.</div>
+
+  <h3>Choosing the operator: amusement park rules</h3>
+  <table><tr><th>Rule</th><th>Condition</th></tr>
+  <tr><td>Roller coaster: taller than 130 cm can ride</td><td><code>height &gt; 130</code></td></tr>
+  <tr><td>Merry-go-round: under 80 cm cannot ride</td><td><code>height &lt; 80</code></td></tr>
+  <tr><td>Haunted house: 16 years old or under, no entry</td><td><code>age &lt;= 16</code></td></tr>
+  <tr><td>Bungee jump: 60 years old or over cannot jump</td><td><code>age &gt;= 60</code></td></tr></table>
+  <div class="try"><b>Try it: amusement park gate</b><br>
+    <select id="pk" style="width:auto"><option value="0">Roller coaster</option><option value="1">Merry-go-round</option><option value="2">Haunted house</option><option value="3">Bungee jump</option></select>
+    <label id="pkL">height =</label><input id="pkN" type="number" value="130"><button class="btn" id="pkRun">Run</button>
+    <pre id="pkCode"></pre><div class="console" id="pkOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex6"></div>
+  <h3>Practice questions</h3><div id="q-c6"></div>
+</section>
+
+<section id="c7">
+  <h2>Chapter 7: Else if</h2>
+  <div class="card">Use <b>else if</b> to check more than two cases: “If condition A, do process A; otherwise, if condition B, do process B; otherwise, do process C.” JavaScript checks from the top and runs <b>only the first block whose condition is true</b>.</div>
+<pre>if (Condition A) {
+  // Processing A
+} else if (Condition B) {
+  // Processing B
+} else {
+  // Processing C (when nothing above is true)
+}</pre>
+<pre>let number = 2;
+if (number === 1) { console.log("One"); }
+else if (number === 2) { console.log("Two"); }
+else { console.log("Other"); }</pre>
+  <div class="console">Two</div>
+  <h3>Key rules</h3>
+  <table><tr><th>Part</th><th>How many?</th><th>Needs a condition?</th></tr>
+  <tr><td><code>if</code></td><td>Exactly 1, always first</td><td>Yes</td></tr>
+  <tr><td><code>else if</code></td><td>As many as you need</td><td>Yes</td></tr>
+  <tr><td><code>else</code></td><td>0 or 1, always last</td><td>No</td></tr></table>
+  <div class="card tip"><b>Order matters.</b> With <code>score = 80</code>, the code <code>if (score &gt;= 50) … else if (score &gt;= 75) …</code> runs the first block, because 80 &gt;= 50 is true and the rest are skipped. Put the strictest condition first.</div>
+  <div class="card warn"><b>Common mistakes</b><br>• Writing <code>elseif</code> as one word. It is two words: <code>else if</code>.<br>• Putting <code>else</code> before an <code>else if</code>.<br>• Using separate <code>if</code> lines when you need a chain, so several blocks can run.<br>• Forgetting the <code>( )</code> around the condition of <code>else if</code>.</div>
+  <div class="try"><b>Try it: grade checker</b><br>
+    <label>score =</label><input id="ei" type="number" value="77"><button class="btn" id="eiRun">Run</button>
+    <pre>if (score === 100) { console.log("Perfect score"); }   <span id="e1"></span>
+else if (score &gt;= 75) { console.log("Pass"); }        <span id="e2"></span>
+else { console.log("Make-up exam"); }                  <span id="e3"></span></pre>
+    <div class="console" id="eiOut"></div></div>
+  <h3>Example: the raffle draw</h3>
+  <table><tr><th>Ticket number</th><th>Prize</th></tr>
+  <tr><td>1</td><td>New bicycle</td></tr><tr><td>2</td><td>Pair of tickets to the aquarium</td></tr>
+  <tr><td>3</td><td>10 bags of potato chips</td></tr><tr><td>4</td><td>Illustrated book of sea creatures</td></tr><tr><td>5 to 100</td><td>Stickers</td></tr></table>
+<pre>let num = 58;
+if (num === 1) { console.log("New bicycle"); }
+else if (num === 2) { console.log("Pair of tickets to the aquarium"); }
+else if (num === 3) { console.log("10 bags of potato chips"); }
+else if (num === 4) { console.log("Illustrated book of sea creatures"); }
+else { console.log("Stickers"); }</pre>
+  <div class="console">Stickers</div>
+  <div class="card"><b>if, else if, else:</b> a simple <code>if</code> only runs when its condition is true. Use <b><code>else if</code></b> to add <b>another condition</b> that is checked only when the one before it was <b>not</b> true. The final <code>else</code> runs when <b>none</b> of the conditions apply.</div>
+  <div class="card tip"><b>Why a single else?</b> If 96 of the 100 tickets lose, writing an <code>else if</code> for each one would take 96 lines. One <code>else { Stickers }</code> handles them all. Efficient code saves time.</div>
+  <div class="try"><b>Try it: raffle draw</b><br><label>Ticket number</label><input id="rf" type="number" min="1" max="100" value="4"><button class="btn" id="rfRun">Draw</button><div class="console" id="rfOut"></div></div>
+
+  <h3>Example: aquarium admission</h3>
+  <table><tr><th>Group</th><th>Discount</th></tr><tr><td>1 person</td><td>1,500 codycoins (retail price)</td></tr><tr><td>2 or more people</td><td>10% off</td></tr><tr><td>3 or more people</td><td>20% off</td></tr></table>
+<pre>let people = 3;
+if (people &gt;= 3) { console.log("20% off"); }
+else if (people &gt;= 2) { console.log("10% off"); }
+else { console.log("retail price"); }</pre>
+  <div class="console">20% off</div>
+  <h3>Sequential execution: order matters</h3>
+  <div class="card">A computer reads a program <b>from the top to the bottom</b>, like we read a book. This is called <b>sequential execution</b>. As soon as it finds a condition that is true, it runs that process and <b>does not read the lines after it</b>.</div>
+<pre>let egg = 0;
+if (egg &lt;= 10) { console.log("less than or equal to 10"); }   // true: runs!
+else if (egg &lt;= 5) { console.log("less than or equal to 5"); } // never reached
+else if (egg &lt;= 3) { console.log("less than or equal to 3"); } // never reached</pre>
+  <div class="card warn"><b>Be careful with the order.</b> All three conditions are true for 0 eggs, but only the first one runs. Put the <b>strictest condition first</b> (the smallest limit, <code>&lt;= 3</code>), then <code>&lt;= 5</code>, then <code>&lt;= 10</code>. In the aquarium example, <code>&gt;= 3</code> comes before <code>&gt;= 2</code> for the same reason.</div>
+  <div class="try"><b>Try it: order matters</b><br><label>egg =</label><input id="od" type="number" value="2"><select id="odS" style="width:auto"><option value="big">Largest limit first (10, 5, 3)</option><option value="small">Smallest limit first (3, 5, 10)</option></select><button class="btn" id="odRun">Run</button>
+    <pre id="odCode"></pre><div class="console" id="odOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex7"></div>
+  <h3>Practice questions</h3><div id="q-c7"></div>
+</section>
+
+<section id="r5">
+  <h2>Lesson Review: Chapters 5 to 7</h2>
+  <div class="card">Conditional branching: when a specific condition is met, do something. Review <code>if</code>, <code>else</code>, comparison operators and <code>else if</code>, then try the four tasks.</div>
+  <h3>Comparison operators</h3>
+  <table><tr><th>Operator</th><th>Meaning</th></tr>
+  <tr><td><code>A === B</code></td><td>A is the same as B</td></tr><tr><td><code>A &gt; B</code></td><td>A is greater than B</td></tr>
+  <tr><td><code>A &lt; B</code></td><td>A is less than B</td></tr><tr><td><code>A &gt;= B</code></td><td>A is greater than or equal to B</td></tr>
+  <tr><td><code>A &lt;= B</code></td><td>A is less than or equal to B</td></tr></table>
+  <div class="card tip"><code>=</code> assigns a value to a variable. <code>===</code> compares two values and gives <code>true</code> or <code>false</code>. So <code>console.log(science === 80);</code> prints <code>true</code> when science is 80.</div>
+<pre>let science = 100;
+if (science === 100) {
+  console.log("The reward is a cake");
+} else {
+  console.log("No reward");
+}</pre>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex2"></div>
+  <h3>Practice questions</h3><div id="q-r5"></div>
+</section>
+
+<section id="c9">
+  <h2>Chapter 9: Logical Operators</h2>
+  <div class="card">Sometimes one condition is not enough. <b>Logical operators</b> join two conditions into one. Restaurant example: “If the number of people is 2 or more <b>and</b> the total bill is 3,000 codycoins or more, give 20% off.” <b>Both</b> conditions must be met.</div>
+  <table><tr><th>Operator</th><th>Say it as</th><th>Meaning</th><th>True when…</th></tr>
+  <tr><td><code>&amp;&amp;</code></td><td>and (“ampersand”)</td><td>Condition 1 <b>and</b> Condition 2</td><td>both are true</td></tr>
+  <tr><td><code>||</code></td><td>or (“vertical bar”)</td><td>Condition 1 <b>or</b> Condition 2</td><td>at least one is true</td></tr></table>
+<pre>let numberOfPeople = 3;
+let fee = 3500;
+if (numberOfPeople &gt;= 2 &amp;&amp; fee &gt;= 3000) { console.log("20% off"); }   // both true</pre>
+  <div class="console">20% off</div>
+<pre>let numberOfPeople = 3;
+let fee = 2500;
+if (numberOfPeople &gt;= 2 || fee &gt;= 3000) { console.log("10% off"); }   // one is enough</pre>
+  <div class="console">10% off</div>
+  <h3>Truth table</h3>
+  <table><tr><th>Condition 1</th><th>Condition 2</th><th>1 &amp;&amp; 2</th><th>1 || 2</th></tr>
+  <tr><td>true</td><td>true</td><td>true</td><td>true</td></tr><tr><td>true</td><td>false</td><td>false</td><td>true</td></tr>
+  <tr><td>false</td><td>true</td><td>false</td><td>true</td></tr><tr><td>false</td><td>false</td><td>false</td><td>false</td></tr></table>
+  <h3>Using logical operators</h3>
+<pre>// Free mug: 2 or more people AND a bill of 3000 or more
+let numberOfPeople = 2;
+let fee = 3500;
+if (numberOfPeople &gt;= 2 &amp;&amp; fee &gt;= 3000) { console.log("Free mug"); }
+
+// 30% off: age 12 or under OR age 65 or over
+let age = 10;
+if (age &lt;= 12 || age &gt;= 65) { console.log("30% off"); }</pre>
+  <div class="card tip"><b>Variable names:</b> when a name has several words, write the first word in small letters and start each next word with a capital: <code>numberOfPeople</code>. This is easier to read.</div>
+  <div class="card warn"><b>Common mistakes</b><br>• Writing one symbol: <code>&amp;</code> or <code>|</code>. You need two: <code>&amp;&amp;</code> and <code>||</code>.<br>• Writing <code>age &lt;= 12 &amp;&amp; age &gt;= 65</code>. No age can be both, so use <code>||</code>.<br>• Writing both conditions in one comparison like <code>age &lt;= 12 || 65</code>. Each side must be a full condition.</div>
+  <div class="try"><b>Try it: restaurant campaign</b><br>
+    <label>numberOfPeople =</label><input id="lgP" type="number" value="3"> <label>fee =</label><input id="lgF" type="number" value="2500"><button class="btn" id="lgRun">Run</button>
+    <div class="console" id="lgOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex9"></div>
+  <h3>Practice questions</h3><div id="q-c9"></div>
+</section>
+
+<section id="c10">
+  <h2>Chapter 10: Iterative Operation (Loops)</h2>
+  <h3>Line breaks and indentation</h3>
+  <div class="card">Long programs are hard to read on one line. A <b>line break</b> is made <b>after the left curly bracket <code>{</code></b> and <b>before the right curly bracket <code>}</code></b>. <b>Indentation</b> means putting spaces at the start of a line so you can see where each part of the program begins and ends. Editors add the indentation for you.</div>
+<pre>if (numberOfPeople &gt;= 2 &amp;&amp; fee &gt;= 3000) { console.log("Free mug"); }   // hard to read
+
+if (numberOfPeople &gt;= 2 &amp;&amp; fee &gt;= 3000) {
+  console.log("Free mug");                                           // easy to read
+} else if (numberOfPeople &gt;= 2 || fee &gt;= 3000) {
+  console.log("Complimentary cookie");
+}</pre>
+  <div class="card tip">Editors also add the second bracket or quotation mark automatically when you type the first, so you do not forget it.</div>
+
+  <h3>The iterative process: the for statement</h3>
+<pre>console.log("silk");
+console.log("silk");
+console.log("silk");   // ...10 lines. Too long!</pre>
+  <div class="card">The word <b>for</b> means “to repeat”. An <b>iterative process</b> (loop) repeats a process a set number of times. It is also called a <b>for statement</b>.</div>
+<pre>for (let count = 0; count &lt; 10; count = count + 1) {
+  console.log("silk");
+}</pre>
+  <div class="console">silk (10 times)</div>
+  <table><tr><th>Part inside ( )</th><th>Example</th><th>Job</th></tr>
+  <tr><td>1. Define the variable</td><td><code>let count = 0</code></td><td>Starts the count at 0</td></tr>
+  <tr><td>2. Conditional expression</td><td><code>count &lt; 10</code></td><td>Keep repeating while this is true</td></tr>
+  <tr><td>3. Update the variable</td><td><code>count = count + 1</code></td><td>Add 1 after each repetition</td></tr></table>
+  <div class="card"><b>How it flows:</b> declare the variable → check the condition → run the process in <code>{ }</code> → update the variable → check again… When the condition becomes false, the loop stops. With <code>count</code> going 0, 1, 2 … 9, the process runs <b>10 times</b>.</div>
+  <div class="card warn"><b>Semicolons:</b> use <code>;</code> to separate the three parts inside ( ), but <b>do not</b> put a <code>;</code> after the update part.</div>
+
+  <h3>Increment: count++</h3>
+<pre>for (let count = 0; count &lt; 10; count = count + 1) { ... }   // long form
+for (let count = 0; count &lt; 10; count++) { ... }            // short form: same thing
+
+for (let i = 0; i &lt; 10; i++) { console.log("genius"); }</pre>
+  <div class="card tip"><code>++</code> is the <b>increment operator</b>. It adds 1 to the variable. <code>count++</code> means <code>count = count + 1</code>. Programmers usually name the loop variable <code>i</code> (for “index”) because it is shorter.</div>
+
+  <h3>Changing the number of repetitions</h3>
+<pre>for (let i = 0; i &lt; 3; i++) { console.log("Red lorry, yellow lorry"); }   // i = 0, 1, 2 → 3 times
+for (let i = 1; i &lt; 3; i++) { console.log("Red lorry, yellow lorry"); }   // i = 1, 2   → 2 times</pre>
+  <table><tr><th>Start</th><th>Condition</th><th>Values of i</th><th>Times</th></tr>
+  <tr><td>0</td><td>i &lt; 3</td><td>0, 1, 2</td><td>3</td></tr><tr><td>1</td><td>i &lt; 3</td><td>1, 2</td><td>2</td></tr><tr><td>0</td><td>i &lt; 100</td><td>0 … 99</td><td>100</td></tr></table>
+  <div class="card warn"><b>Be careful with big numbers.</b> Computers can repeat 100 times easily, but 10,000 or 100,000 times can slow or crash the computer, because a computer has limited “energy” (memory). Do not use very large numbers.</div>
+  <div class="try"><b>Try it: loop visualiser</b><br>
+    <label>start i =</label><input id="lpS" type="number" value="0"> <label>repeat while i &lt;</label><input id="lpL" type="number" value="3"><button class="btn" id="lpRun">Run</button>
+    <pre id="lpCode"></pre><p class="hint" id="lpTrace"></p><div class="console" id="lpOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex10"></div>
+  <h3>Practice questions</h3><div id="q-c10"></div>
+</section>
+
+<section id="r9">
+  <h2>Lesson Review: Chapters 9 and 10</h2>
+  <div class="card">A quick recap before the comprehension check. Chapter 9 gave you the <b>logical operators</b> for conditions with two parts. Chapter 10 gave you the <b>for statement</b> for repeating a process.</div>
+  <h3>Recap: logical operators</h3>
+<pre>// Condition 1 AND Condition 2: both must be true
+if (age &lt;= 18 &amp;&amp; numberOfPeople &gt;= 5) { ... }
+
+// Condition 1 OR Condition 2: at least one must be true
+if (age &lt;= 15 || age &gt;= 70) { ... }</pre>
+  <h3>Recap: the for statement</h3>
+<pre>for (let i = 0; i &lt; 10; i++) {
+  console.log("Good morning");
+}   // (value to start; condition to keep going; add 1 each time) → 10 times</pre>
+  <div class="card tip"><b>Remember:</b> <code>&amp;&amp;</code> = ampersand = and. <code>||</code> = vertical bar = or. In <code>for ( ; ; )</code> the three parts are separated by <code>;</code>, <code>i++</code> adds 1, and to change the number of repetitions you change the number in the condition. Use line breaks and indentation so long programs stay easy to read.</div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex11"></div>
+  <h3>Practice questions</h3><div id="q-r9"></div>
+</section>
+
+<section id="c12">
+  <h2>Chapter 12: Functions</h2>
+  <h3>What is a function?</h3>
+  <div class="card">A <b>function</b> performs a <b>predefined process in a flash</b>. Functions are named after the processing they perform. For example, the function that rounds numbers is <code>Math.round</code> (we can think of it as “Mr. Rounding”).</div>
+<pre>console.log(Math.round(9.6));   // give 9.6 → Mr. Rounding returns 10</pre>
+  <div class="console">10</div>
+  <table><tr><th>Term</th><th>Meaning</th><th>In <code>Math.round(9.6)</code></th></tr>
+  <tr><td>Argument</td><td>The value you <b>give</b> to the function, written in ( )</td><td><code>9.6</code></td></tr>
+  <tr><td>Return value</td><td>The result the function <b>gives back</b></td><td><code>10</code></td></tr></table>
+  <div class="card tip"><b>Rounding rule:</b> look at the first digit after the decimal point. <b>5 or more</b> rounds up (9.6 → 10). <b>4 or less</b> rounds down (9.3 → 9, 10.3 → 10).</div>
+  <div class="card warn"><b>Capital letters matter!</b> It is <code>Math.round</code> with a capital <b>M</b>. Writing <code>math.round</code> or <code>Math.Round</code> causes an error, because JavaScript is case-sensitive.</div>
+
+  <h3>More built-in functions: Math.max and Math.min</h3>
+<pre>console.log(Math.max(5, 10, 50));   // the largest value → 50
+console.log(Math.min(5, 10, 50));   // the smallest value → 5</pre>
+  <div class="card"><code>Math.max</code> (“Mr. Max”) returns the <b>maximum</b> (largest) value and <code>Math.min</code> (“Minimum Boy”) returns the <b>minimum</b> (smallest) value. Separate the values with commas <code>,</code>. You can give as many values as you like, which is very useful for thousands of values.</div>
+  <div class="try"><b>Try it: function machine</b><br>
+    <select id="fnS" style="width:auto"><option value="round">Math.round</option><option value="max">Math.max</option><option value="min">Math.min</option></select>
+    <label>values (with commas)</label><input class="w" id="fnV" value="5, 10, 50"><button class="btn" id="fnRun">Run</button>
+    <pre id="fnCode"></pre><div class="console" id="fnOut"></div></div>
+
+  <h3>Creating your own function</h3>
+<pre>function split3(total) {          // name + argument
+  let result = total / 3;         // the processing
+  return result;                  // give the result back
+}
+console.log(split3(2700));        // call the function</pre>
+  <div class="console">900</div>
+  <table><tr><th>Part</th><th>Job</th></tr>
+  <tr><td><code>function</code></td><td>The keyword that creates a function</td></tr>
+  <tr><td><code>split3</code></td><td>The function name (“Mr. 3 Split”): it splits a cost between 3 people</td></tr>
+  <tr><td><code>(total)</code></td><td>The argument: the value passed into the function</td></tr>
+  <tr><td><code>{ }</code></td><td>The actions (processing) the function performs</td></tr>
+  <tr><td><code>let result = total / 3;</code></td><td>Does the calculation and keeps the answer in a variable called <code>result</code></td></tr>
+  <tr><td><code>return result;</code></td><td>Sends the answer back as the return value</td></tr></table>
+<pre>function split5(total) {
+  let result = total / 5;
+  return result;
+}
+console.log(split5(12500));   // 2500</pre>
+  <div class="card warn"><b>Writing a function does not run it.</b> You must <b>call</b> it, for example <code>split5(12500)</code>, and pass the argument. Use <code>console.log( )</code> to output the return value.</div>
+  <div class="card tip"><b>Naming functions:</b> choose a name that says what the function does (<code>split3</code>), start with a lowercase letter, never start with a number or use spaces, and write it exactly the same way every time because names are case-sensitive.</div>
+  <div class="try"><b>Try it: split the cost</b><br>
+    <label>total =</label><input id="spT" type="number" value="2700"><select id="spD" style="width:auto"><option value="3">split3 (3 people)</option><option value="5">split5 (5 people)</option></select><button class="btn" id="spRun">Run</button>
+    <pre id="spCode"></pre><div class="console" id="spOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex12"></div>
+  <h3>Practice questions</h3><div id="q-c12"></div>
+</section>
+
+<section id="c13">
+  <h2>Chapter 13: Functions (2)</h2>
+  <h3>Review: functions you already know</h3>
+<pre>console.log(Math.round(10.4));   // 10  (4 or less rounds down)
+console.log(Math.max(5, 50));    // 50  (largest value)
+console.log(Math.min(5, 50));    // 5   (smallest value)</pre>
+  <div class="card">To create a function: <code>function functionName(argumentName) { processing }</code>. A function can take <b>more than one argument</b>. Separate them with commas.</div>
+<pre>function sum(num1, num2) {     // two arguments: num1 and num2
+  let result = num1 + num2;    // add them
+  return result;               // give back the answer
+}
+console.log(sum(10, 20));      // pass 10 and 20 → 30</pre>
+  <div class="console">30</div>
+
+  <h3>Truncating a fraction: Math.floor</h3>
+  <div class="card"><b><code>Math.floor</code></b> rounds a number <b>down to the nearest integer</b>. Think of the decimal part being pushed down to the floor. <code>Math.floor(5.5)</code> returns <code>5</code>.</div>
+  <table><tr><th>Number</th><th>Math.round (rounding off)</th><th>Math.floor (rounding down)</th></tr>
+  <tr><td>5.1</td><td>5</td><td>5</td></tr><tr><td>5.4</td><td>5</td><td>5</td></tr><tr><td>5.5</td><td>6</td><td>5</td></tr><tr><td>5.9</td><td>6</td><td>5</td></tr><tr><td>10.5</td><td>11</td><td>10</td></tr></table>
+  <div class="card tip"><b>Don’t mix them up:</b> both return an integer. <code>Math.round</code> goes <b>up</b> when the first decimal digit is 5 or more and down when it is 4 or less. <code>Math.floor</code> <b>always goes down</b>.</div>
+  <div class="try"><b>Try it: round vs floor</b><br>
+    <label>number =</label><input id="rflN" type="number" step="0.1" value="5.5"><button class="btn" id="rflRun">Run</button>
+    <pre id="rflCode"></pre><div class="console" id="rflOut"></div></div>
+
+  <h3>Random numbers: Math.random</h3>
+  <div class="card"><b>Random</b> means the result cannot be predicted. <code>Math.random()</code> returns a random decimal that is <b>0 or greater, and less than 1</b> (from 0.0000… up to 0.99999…). It is like a capsule toy machine: you never know what you will get.</div>
+<pre>console.log(Math.random());   // e.g. 0.7631627586113017  (different every time)</pre>
+  <div class="card warn">Be careful: <code>Math.random()</code> needs a capital <b>M</b> and the brackets <code>( )</code>, even though there is no argument.</div>
+<pre>if (Math.random() &gt;= 0.5) {
+  console.log("Lucky today");
+} else {
+  console.log("Unlucky today");
+}</pre>
+  <div class="card">A function can be used inside a conditional expression. Here the fortune is “Lucky today” when the random value is 0.5 or greater, and “Unlucky today” otherwise.</div>
+
+  <h3>Making useful random numbers</h3>
+<pre>console.log(Math.random() * 10);                  // 0 up to (but not including) 10, e.g. 9.07229491031158
+console.log(Math.floor(Math.random() * 10));      // a whole number from 0 to 9, e.g. 9</pre>
+  <div class="card tip"><b>Combine functions:</b> multiply <code>Math.random()</code> by 10 so the ones place has a value, then wrap it in <code>Math.floor( )</code> to cut off the decimals. The result is a random whole number from 0 to 9. This is how a raffle draw can be programmed.<br><b>Extra idea:</b> <code>Math.floor(Math.random() * 6) + 1</code> works like a dice and gives 1 to 6.</div>
+  <div class="try"><b>Try it: random lab</b><br><button class="btn" id="rdRun">Draw</button>
+    <div class="console" id="rdOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <p class="hint">Random tasks give a different answer each time, so the page checks that your result is in the right range.</p>
+  <div id="ex13"></div>
+  <h3>Practice questions</h3><div id="q-c13"></div>
+</section>
+
+<section id="r12">
+  <h2>Lesson Review: Chapters 12 and 13</h2>
+  <div class="card">A recap of all the <b>functions</b> you have met. A function takes a value (the <b>argument</b>), performs a predefined process, and gives back a <b>return value</b>. Remember that function names are case-sensitive.</div>
+  <table><tr><th>Function</th><th>What it does</th><th>Example</th><th>Result</th></tr>
+  <tr><td><code>Math.round(x)</code></td><td>Rounds off to the nearest integer</td><td><code>Math.round(5.5)</code></td><td>6</td></tr>
+  <tr><td><code>Math.floor(x)</code></td><td>Rounds down to the nearest integer</td><td><code>Math.floor(5.5)</code></td><td>5</td></tr>
+  <tr><td><code>Math.max(a, b, …)</code></td><td>Returns the largest value</td><td><code>Math.max(5, 10, 50)</code></td><td>50</td></tr>
+  <tr><td><code>Math.min(a, b, …)</code></td><td>Returns the smallest value</td><td><code>Math.min(5, 10, 50)</code></td><td>5</td></tr>
+  <tr><td><code>Math.random()</code></td><td>Random decimal, 0 or more and less than 1</td><td><code>Math.random()</code></td><td>0.7631…</td></tr></table>
+<pre>function split3(total) {            // create: name + argument
+  let result = total / 3;           // process
+  return result;                    // give back the return value
+}
+console.log(split3(2700));          // call it: 900
+
+console.log(Math.floor(Math.random() * 10));   // random whole number 0 to 9</pre>
+  <div class="card tip"><b>Remember:</b> functions can be combined, such as <code>Math.max(Math.floor(7.8), 3)</code>. Writing a function does not run it, so you must call it. Use commas to separate several arguments.</div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex14"></div>
+  <h3>Practice questions</h3><div id="q-r12"></div>
+</section>
+
+<section id="c15">
+  <h2>Chapter 15: Types</h2>
+  <h3>Assigning characters to a variable</h3>
+<pre>let fee = 1000;                       // a numerical value
+let fee = "1000 codycoins";           // characters (must be inside " ")
+if (fee === "1000 codycoins") {       // compare it with characters, also in " "
+  console.log("50 codycoins off");
+}</pre>
+  <div class="card">So far variables held numbers, but they can also hold <b>characters</b>. When you assign characters, <b>enclose them in <code>" "</code></b>, just like in <code>console.log</code>. You use the same quotes when comparing with characters in a conditional expression.</div>
+
+  <h3>Data types: numerical value or string</h3>
+  <table><tr><th>Data type</th><th>What it is</th><th>Examples</th></tr>
+  <tr><td><b>Numerical value</b> (number)</td><td>A value without quotes that can be used in calculations</td><td><code>5</code>, <code>3000</code>, <code>1+1</code> (gives 2)</td></tr>
+  <tr><td><b>String</b></td><td>Characters enclosed in <code>" "</code></td><td><code>"Good morning."</code>, <code>"1000 codycoins"</code>, <code>"1+1"</code></td></tr></table>
+<pre>console.log("1+1");   // string: printed as it is → 1+1
+console.log(1+1);     // numerical value: calculated → 2
+console.log(10);      // numerical value
+console.log("5+7");   // string → 5+7</pre>
+  <div class="card tip"><b>Rule:</b> values enclosed in <code>" "</code> are <b>strings</b>. The computer judges whether something is a number or characters by its data type, not by how it looks. <code>"100"</code> looks like a number but is a string.</div>
+
+  <h3>Type determination: typeof</h3>
+<pre>console.log(typeof 100);                 // number
+console.log(typeof "Hello");             // string
+console.log(typeof 500);                 // number
+console.log(typeof "500 codycoins");     // string
+console.log(typeof "100");               // string   (in quotes, so it tricks us!)</pre>
+  <div class="card">Write <code>typeof</code> followed by a <b>space</b> and then the value. It is written in one word, so take care. The computer outputs <code>number</code> or <code>string</code>.</div>
+  <div class="try"><b>Try it: type detector</b><br>
+    <label>value</label><input class="w" id="tdV" value="100"><select id="tdQ" style="width:auto"><option value="0">without quotes</option><option value="1">with quotes " "</option></select><button class="btn" id="tdRun">Run</button>
+    <pre id="tdCode"></pre><div class="console" id="tdOut"></div></div>
+
+  <h3>Comparing values and types: == and ===</h3>
+<pre>console.log(1 == "1");     // true   (== only compares the VALUE)
+console.log(1 === "1");    // false  (=== compares the VALUE and the TYPE)
+console.log(100 === 100);  // true
+console.log(100 === 500);  // false
+console.log("Good morning" === "Good morning");  // true
+console.log("Good morning" === "Good night");    // false</pre>
+  <table><tr><th>Operator</th><th>Name</th><th>True when…</th></tr>
+  <tr><td><code>==</code></td><td>equality operator</td><td>the values are the same (type is ignored)</td></tr>
+  <tr><td><code>===</code></td><td>strict equality operator</td><td>the value <b>and</b> the type are both the same</td></tr></table>
+  <div class="card tip">The result is <code>true</code> if they are the same and <code>false</code> if either the value or the type is different. In this course we use <code>===</code> because it is stricter and safer. Count the equal signs carefully!</div>
+  <div class="try"><b>Try it: comparison lab</b><br>
+    <input id="cmA" value="1"><select id="cmAT" style="width:auto"><option value="number">number</option><option value="string">string</option></select>
+    &nbsp;compared with&nbsp; <input id="cmB" value="1"><select id="cmBT" style="width:auto"><option value="number">number</option><option value="string" selected>string</option></select><button class="btn" id="cmRun">Compare</button>
+    <div class="console" id="cmOut"></div></div>
+
+  <h3>Type conversion: Number( ) and String( )</h3>
+<pre>console.log(Number("100"));     // 100  (string → numerical value)
+console.log(Number("Hello"));   // NaN  (cannot be changed to a number)
+console.log(String(100));       // "100" (numerical value → string)
+console.log(Number("10"));      // 10
+console.log(String(500));       // 500, but now it is a string</pre>
+  <div class="card"><b><code>Number("string")</code></b> changes a string into a numerical value. <b><code>String(number)</code></b> changes a numerical value into a string. <b>NaN</b> means <b>“Not a Number”</b>: only values that can be changed to a number (like <code>"100"</code>) will work.</div>
+  <div class="try"><b>Try it: type converter</b><br>
+    <label>value</label><input class="w" id="cvV" value="100"><button class="btn" id="cvN">Number( )</button><button class="btn alt" id="cvS">String( )</button>
+    <pre id="cvCode"></pre><div class="console" id="cvOut"></div></div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex15"></div>
+  <h3>Practice questions</h3><div id="q-c15"></div>
+</section>
+
+<section id="c16">
+  <h2>Chapter 16: Arrays</h2>
+  <h3>What is an array?</h3>
+<pre>let temp1 = 36; let temp2 = 36; let temp3 = 26;     // seven separate variables...
+let tempList = [36, 36, 26, 27, 28, 33, 36];        // ...or ONE array</pre>
+  <div class="card">A variable is like a <b>box that holds one value</b>. An <b>array</b> is <b>a group of boxes connected together</b> in a row. It holds many values under one name. Write the values inside <b>square brackets <code>[ ]</code></b>, separated by <b>commas</b>.</div>
+  <div class="card tip"><b>Naming:</b> no spaces in a variable name. When a name has two words, start the second word with a capital letter: <code>tempList</code>, <code>runLogs</code>.</div>
+
+  <h3>The index starts at 0</h3>
+  <table><tr><th>Index</th><th>[0]</th><th>[1]</th><th>[2]</th><th>[3]</th><th>[4]</th><th>[5]</th><th>[6]</th></tr>
+  <tr><td>Value</td><td>36</td><td>36</td><td>26</td><td>27</td><td>28</td><td>33</td><td>36</td></tr>
+  <tr><td>Day</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr></table>
+<pre>let tempList = [36, 36, 26, 27, 28, 33, 36];
+console.log(tempList[4]);   // 28  → the temperature on day 5
+console.log(tempList[2]);   // 26  → day 3
+console.log(tempList);      // [36, 36, 26, 27, 28, 33, 36]  → every value</pre>
+  <div class="card warn"><b>Counting starts from 0, not 1.</b> The <b>number in the square brackets</b> is called the <b>index</b>. To get day 5, write <code>tempList[4]</code>. To see <b>all</b> the values, write just the variable name <code>tempList</code>.</div>
+  <div class="try"><b>Try it: array explorer</b><br>
+    <label>array</label><input class="w" style="width:240px" id="arI" value="36, 36, 26, 27, 28, 33, 36"> <label>index</label><input id="arX" type="number" min="0" value="4"><button class="btn" id="arRun">Show</button>
+    <div class="cells" id="arCells"></div><div class="console" id="arOut"></div></div>
+
+  <h3>Arrays and for statements: total and average</h3>
+<pre>let tempList = [36, 36, 26, 27, 28, 33, 36];
+let total = 0;                          // a box for the total
+for (let i = 0; i &lt; 7; i++) {           // i = 0, 1, 2 ... 6
+  total = total + tempList[i];          // add each value to total
+}
+console.log(total);                     // 222
+console.log(total / 7);                 // 31.714285714285715</pre>
+  <div class="card"><b>Average = total ÷ number of values.</b> Three steps: (1) assign the values to an array, (2) add them all up with a <code>for</code> statement, (3) divide the total by the number of days. In the loop, <code>i</code> goes <code>0</code> to <code>6</code>, so <code>tempList[i]</code> reads each box in turn. Do not forget: the loop repeats 7 times, so use <code>i &lt; 7</code>.</div>
+<pre>let runLogs = [5, 2, 4, 1, 3, 3];     // km run each day
+let total = 0;
+for (let i = 0; i &lt; 6; i++) { total = total + runLogs[i]; }
+console.log(total);        // 18
+console.log(total / 6);    // 3  → the average distance</pre>
+  <div class="try"><b>Try it: follow the loop</b><p class="hint">Array: 36, 36, 26, 27, 28, 33, 36. Press “Next step” to add one value at a time.</p>
+    <button class="btn" id="trN">Next step</button><button class="btn alt" id="trR">Reset</button>
+    <div class="console" id="trOut"></div></div>
+
+  <h3>Length of an array</h3>
+<pre>let tempList = [36, 36, 26, 27, 28, 33, 36, 30, 28, 29];
+console.log(tempList.length);   // 10
+
+let numList1 = [10000, 20000, 30000, 40000, 50000];   // length 5
+let numList2 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];       // length 10 (longer, even though the numbers are smaller)</pre>
+  <div class="card">The <b>number of boxes</b> in an array is called its <b>length</b>. Write <b>.length</b> after the variable name (no brackets). It counts boxes, not the size of the numbers. Adding values to an array makes the length bigger.</div>
+  <div class="card tip"><b>Extra:</b> <code>for (let i = 0; i &lt; tempList.length; i++)</code> repeats once for every box, so it keeps working when you add more values.</div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex16"></div>
+  <h3>Practice questions</h3><div id="q-c16"></div>
+</section>
+
+<section id="r15">
+  <h2>Lesson Review: Chapters 15 and 16</h2>
+  <div class="card">A recap of <b>data types</b> (Chapter 15) and <b>arrays</b> (Chapter 16). Try the tasks, then test yourself with the questions.</div>
+  <h3>Recap: types</h3>
+  <table><tr><th>Idea</th><th>Example</th><th>Result</th></tr>
+  <tr><td>Numerical value vs string</td><td><code>typeof 100</code> and <code>typeof "100"</code></td><td>number, string</td></tr>
+  <tr><td>Equality (value only)</td><td><code>1 == "1"</code></td><td>true</td></tr>
+  <tr><td>Strict equality (value and type)</td><td><code>1 === "1"</code></td><td>false</td></tr>
+  <tr><td>String → number</td><td><code>Number("100")</code>, <code>Number("Hello")</code></td><td>100, NaN</td></tr>
+  <tr><td>Number → string</td><td><code>String(100)</code></td><td>"100"</td></tr></table>
+  <h3>Recap: arrays</h3>
+<pre>let list = [4, 8, 15, 16];
+console.log(list[0]);                 // 4   (the index starts at 0)
+console.log(list.length);             // 4   (number of boxes)
+console.log(list[list.length - 1]);   // 16  (the last value)
+
+let total = 0;
+for (let i = 0; i &lt; list.length; i++) { total = total + list[i]; }
+console.log(total / list.length);     // 10.75  (the average)</pre>
+  <div class="card tip"><b>Remember:</b> characters in <code>" "</code> are strings. <code>===</code> checks the value and the type. The index starts at 0, so the last index is <code>length - 1</code>.</div>
+  <h3>Let’s try! Code it yourself</h3>
+  <div id="ex17"></div>
+  <h3>Practice questions</h3><div id="q-r15"></div>
+</section>
+
+<p class="score" id="chScore"></p>
+</main>
+
+<script>
+/* ---------- Tabs ---------- */
+const tabs = document.querySelectorAll("#tabs button");
+tabs.forEach(b => b.onclick = () => {
+  tabs.forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.t));
+  scrollTo(0, 0);
+});
+const $ = id => document.getElementById(id);
+
+/* ---------- Questions ----------
+ mc  : ["mc", question, [options], correctIndex, why]
+ fill: ["fill", question, [accepted answers], why]
+ tf  : ["tf", question, true/false, why] */
+const quiz = {
+ ch1: [
+  ["mc","What is a program?",["A list of instructions for a computer","A kind of keyboard","A website address","A type of screen"],0,"A program is a set of instructions the computer follows."],
+  ["mc","Where does the output of console.log() appear?",["In the editor","In the console","In the comment","On the keyboard"],1,"The console shows what the program outputs."],
+  ["mc","Which line is a comment?",["// my note","console.log(note);","let note;","note = 1;"],0,"// starts a one-line comment."],
+  ["mc","What does “commenting out” a line of code do?",["Deletes it forever","Stops it running without deleting it","Makes it run twice","Fixes errors automatically"],1,"The line stays in the file, but the computer ignores it."],
+  ["mc","JavaScript is…",["A programming language","A web browser","A kind of console","An operating system"],0,"JavaScript is the language we use to write instructions."],
+  ["fill",'Type the output:  console.log("Hello");',["Hello"],"The text inside the quotes is printed."],
+  ["fill","Type the output:  console.log(3 + 4);",["7"],"3 + 4 is calculated, so 7 is printed."],
+  ["fill",'Type the output of these two lines:\n// console.log("A");\nconsole.log("B");',["B"],"The first line is a comment, so only B is printed."],
+  ["tf","The computer can guess what you meant if you make a mistake.",false,"A computer follows instructions exactly, so errors must be fixed by you."],
+  ["tf","The computer runs the text of a comment as code.",false,"Comments are ignored."],
+  ["mc","What is the black screen where you type a program called?",["Text editor","Console","Comment","Browser"],0,"The text editor (editor) is where programs are written."],
+  ["mc","Which line correctly outputs Hello?",["Hello","console.log(Hello);",'console.log("Hello");','"Hello"'],2,"Programs must be written in the programming language, with quotes around the text."],
+  ["mc","What happens if a program has even one missing symbol?",["It always works","An error is displayed","The console turns red","It runs twice"],1,"Even a small mistake, like a missing quotation mark, causes an error."],
+  ["mc","What do two slashes // at the start of a line do?",["Print the line twice","Make the line a comment","Close the program","Add a semicolon"],1,"// turns the line into a comment that the computer ignores."],
+  ["fill",'Type the output:  console.log("Good luck");',["Good luck"],"The text inside the quotes is output without the quotes."],
+  ["fill",'Type both words, with a space between:\nconsole.log("Lion");\n//console.log("Fish");\nconsole.log("Giraffe");',["Lion Giraffe"],"The Fish line is commented out, so it is skipped."],
+  ["tf","A missing double quotation mark can cause an error.",true,"Even one missing character or symbol can stop the program."],
+  ["tf","The semicolon ; at the end of a line works like the full stop at the end of a sentence.",true,"It signals the end of an instruction."],
+  ["tf","You can write an ordinary sentence in a program without //.",false,"The computer only understands the programming language, so you get an error."]
+ ],
+ c1: [
+  ["mc","Which symbol starts a one-line comment?",["//","##","<!--","**"],0,"// starts a comment that JavaScript ignores."],
+  ["mc",'What does console.log("Bread " + (2 + 3)); print?',["Bread 23","Bread 5","Bread (2 + 3)","Error"],1,"The bracket is calculated first (5), then joined to the text."],
+  ["mc","Which symbol multiplies in JavaScript?",["×","x","*","/"],2,"Use the asterisk * instead of ×."],
+  ["mc","Which line outputs the value of a variable named score?",["console.log(\"score\");","console.log(score);","score.log();","print score;"],1,"No quotes, so the value is printed."],
+  ["fill","Type the output:  console.log(100 / 50);",["2"],"/ divides: 100 ÷ 50 = 2."],
+  ["fill",'Type the output:  console.log("Total: " + (10 * 5));',["Total: 50"],"10 * 5 = 50, joined to the text."],
+  ["fill","Type the output:  let num; num = 2; num = num + 8; console.log(num);",["10"],"num is 2, then 2 + 8 = 10."],
+  ["tf","A comment is printed on the console.",false,"Comments are ignored by the program."],
+  ["tf","let variableName; assigns a value to the variable.",false,"It only declares it. Assigning uses =."],
+  ["mc","How does a computer carry out the instructions in a program?",["In order, from top to bottom","Randomly","From bottom to top","Only the longest line"],0,"Programs run line by line, from the first line to the last."],
+  ["mc","What do + - * and / have in common?",["They are operators","They are comments","They are variables","They are strings"],0,"They are the symbols used in calculations, called operators."],
+  ["mc",'What is wrong with:  console.log("Hi);',["The closing quotation mark is missing","Nothing, it is correct","console should be capital","There are too many brackets"],0,"A missing closing quote causes an error."],
+  ["mc","Which line is a comment?",["// my note","/ my note","# my note","console.log(my note);"],0,"// at the start of a line makes it a comment."],
+  ["mc","let a = 5; a = a + 3; console.log(a); prints:",["5","3","8","53"],2,"5 + 3 = 8 is stored back in a."],
+  ["mc","Which line prints Set of 2 coffees 500 codycoins?",['console.log("Set of 2 coffees " + (250 * 2) + " codycoins");','console.log("Set of 2 coffees (250 * 2) codycoins");','console.log(Set of 2 coffees 500 codycoins);','console.log("Set of 2 coffees " + 250 * 2 + codycoins);'],0,"Text in quotes, the formula in ( ), joined with +."],
+  ["fill","Type the output:  console.log(6 * 7);",["42"],"6 × 7 = 42."],
+  ["fill",'Type the output:  console.log("Total: " + (4 + 6));',["Total: 10"],"4 + 6 is calculated first, then joined to the text."],
+  ["fill","Type the output:  let x = 2; x = x * 5; console.log(x);",["10"],"2 × 5 = 10."],
+  ["fill","Type the output:  let a = 10; let b = a; a = 3; console.log(b);",["10"],"b kept a copy of 10. Changing a later does not change b."],
+  ["fill",'Type the output:\n// console.log("A");\nconsole.log("B");',["B"],"The first line is commented out."],
+  ["fill","Type the output:  console.log(15 % 4);",["3"],"15 = 3 × 4 + 3, so the remainder is 3."],
+  ["tf","The first value of a variable must always be 0.",false,"The first value can be any value, such as 700."],
+  ["tf","console.log(score); needs double quotes around score to print its value.",false,"Quotes would print the word score instead of its value."],
+  ["tf","Putting a formula in ( ) makes the computer calculate it first.",true,"The part in parentheses has the highest priority."],
+  ["tf","Commenting out a line deletes it from the program.",false,"The line stays, but the computer skips it until you remove the //."]
+ ],
+ c2: [
+  ["mc","What does console.log(10 % 3); print?",["3","1","3.33","0"],1,"% gives the remainder. 10 ÷ 3 = 3 remainder 1."],
+  ["mc",'What does console.log("5" + "3"); print?',["8","53","5 + 3","Error"],1,"Both are strings, so + joins them."],
+  ["mc","What does console.log(2 + 3 * 4); print?",["20","14","24","9"],1,"Multiply first: 3 * 4 = 12, then 2 + 12 = 14."],
+  ["mc","Which line prints the word Hello?",["console.log(Hello);",'console.log("Hello");','console("Hello");','log.console("Hello");'],1,"Text needs quotes, and the command is console.log()."],
+  ["fill","Type the output:  console.log(20 / 4);",["5"],"20 divided by 4 is 5."],
+  ["fill",'Type the output:  console.log("Hi " + "Sam");',["Hi Sam"],"+ joins the two strings."],
+  ["fill","Type the output:  console.log((2 + 3) * 4);",["20"],"Brackets first: 5 * 4 = 20."],
+  ["tf",'console.log("7 + 3"); prints 10.',false,"In quotes it is text, so it prints 7 + 3."],
+  ["tf","17 % 5 gives 2.",true,"17 = 3 × 5 + 2, so the remainder is 2."],
+  ["fill","Type the output:  console.log(432 + 345);",["777"],"432 + 345 = 777."],
+  ["fill","Type the output:  console.log(100 - 50);",["50"],"100 - 50 = 50."],
+  ["fill","Type the output:  console.log(5 * 6);",["30"],"* multiplies: 5 × 6 = 30."],
+  ["fill","Type the output:  console.log(10 / 5);",["2"],"/ divides: 10 ÷ 5 = 2."],
+  ["fill",'Type the output:  console.log("Set of 2 coffees " + (250 * 2) + " codycoins");',["Set of 2 coffees 500 codycoins"],"250 * 2 = 500, joined to the text with +."],
+  ["mc","Which symbol means division in JavaScript?",["÷","/","*","%"],1,"Use the slash / for division and the asterisk * for multiplication."],
+  ["mc","What are + - * and / together called?",["Arithmetic operators","Quotation marks","Variables","Comments"],0,"They are operators: the symbols used in calculations."],
+  ["mc","When you connect characters and a formula in one line, the formula goes in…",["Quotes \" \"","Brackets ( )","Comments //","Nothing"],1,"The formula goes in ( ) and the characters in quotes, joined with +."],
+  ["tf",'console.log("Total " + 100 + 200); prints Total 300.',false,"Without brackets, + keeps joining text and prints Total 100200."],
+  ["tf","A computer can calculate 10000000000 * 10000000000 in a split second.",true,"Computers handle huge calculations instantly."]
+ ],
+ c3: [
+  ["mc","Which line declares a variable?",["let age;","age = 12;","console.log(age);","age + 1;"],0,"let creates (declares) the variable."],
+  ["mc","After: let x = 4; x = 9; console.log(x); what is printed?",["4","9","13","x"],1,"x = 9 reassigns x, replacing 4."],
+  ["mc","After: let a = 3; a = a + 2; what is a?",["3","2","5","32"],2,"Old a (3) + 2 = 5, stored back in a."],
+  ["mc","Which is a valid variable name?",["2score","my score","myScore","my-score"],2,"No starting number, spaces or dashes."],
+  ["fill","Type the output:  let n = 6; n = n * 2; console.log(n);",["12"],"n becomes 6 * 2 = 12."],
+  ["fill",'Type the output:  let w = "Hi"; console.log(w + "!");',["Hi!"],"w holds Hi, then ! is joined."],
+  ["fill","Type the output:  let p = 10; let q = p; p = 20; console.log(q);",["10"],"q got a copy of 10. Changing p later does not change q."],
+  ["tf","You must write let every time you reassign a variable.",false,"let is only for declaring. Reassign with just x = 5;"],
+  ["tf",'console.log("name"); prints the value stored in the variable name.',false,"Quotes make it text. It prints the word name."],
+  ["fill","Type the output:  let fish; fish = 0; fish = fish + 8; fish = fish + 12; console.log(fish);",["20"],"0 + 8 = 8, then 8 + 12 = 20."],
+  ["fill","Type the output:  let apple = 0; apple = apple + 5; apple = apple + 8; console.log(apple);",["13"],"0 + 5 = 5, then 5 + 8 = 13."],
+  ["fill","Type the output:  let allowance = 700; allowance = allowance + 1500; console.log(allowance);",["2200"],"700 + 1500 = 2200."],
+  ["mc","let wallet = 700; wallet = wallet + 300; What is wallet now?",["700","300","1000","7300"],2,"The old value 700 plus 300 gives 1000."],
+  ["mc","Which line outputs the value of the variable apple?",['console.log("apple");',"console.log(apple);","console.apple();","print(apple);"],1,"Put the variable name in the brackets without double quotes."],
+  ["mc","Which line assigns a value to a variable?",["let score;","score = 10;","console.log(score);","score;"],1,"variable name = value; assigns the value."],
+  ["mc","What can the first value of a variable be?",["Only 0","Only 1","Any value, such as 700","It cannot have one"],2,"The first value can be any value you need."],
+  ["tf","Double quotation marks are not necessary when outputting the value of a variable.",true,"Quotes would print the name as text instead."],
+  ["tf","In  let x;  x = 5;  the first line declares x and the second assigns a value.",true,"let declares the variable, = assigns a value to it."]
+ ],
+ c5: [
+  ["mc","Which symbol checks if two values are equal?",["=","==>","===","=!"],2,"= stores a value. === compares."],
+  ["mc",'let t = 30; if (t > 35) { console.log("Hot"); } What is printed?',["Hot","Nothing","30","Error"],1,"30 > 35 is false, so the block is skipped."],
+  ["mc","Where does the condition go?",["Inside { }","Inside ( )","After the }","Inside quotes"],1,"Write: if (condition) { code }."],
+  ["mc",'let age = 12; if (age >= 12) { console.log("OK"); } prints:',["OK","Nothing","12","age"],0,">= means greater than or equal. 12 >= 12 is true."],
+  ["mc","Which means 'not equal to'?",["!==","<>","=/=","=!"],0,"!== is the not-equal operator."],
+  ["fill",'Type the output:  let s = 50; if (s >= 50) { console.log("Pass"); }',["Pass"],"50 >= 50 is true."],
+  ["fill","Type the output:  console.log(5 > 3);",["true"],"5 is greater than 3, so the result is true."],
+  ["fill","Type the output:  console.log(7 !== 7);",["false"],"7 is equal to 7, so !== is false."],
+  ["tf","= and === do the same job.",false,"= assigns a value. === compares two values."],
+  ["tf","If the condition is false, the code inside { } is skipped.",true,"That is exactly what an if statement does."],
+  ["fill","Type the output:  let fish = 0; fish = fish + 5; console.log(fish);",["5"],"0 + 5 = 5."],
+  ["fill","Type the output:  let science = 100; console.log(science === 100);",["true"],"The values are the same, so the comparison is true."],
+  ["fill","Type the output:  let science = 80; console.log(science === 100);",["false"],"80 is not the same as 100, so the comparison is false."],
+  ["fill",'Type the output:  let math = 100; if (math === 100) { console.log("Get a reward!"); }',["Get a reward!"],"The condition is true, so the processing runs."],
+  ["mc","Which line declares a variable and assigns its first value in one line?",["let fish;","let fish = 0;","fish = 0;","console.log(fish);"],1,"let variableName = value; does both at once."],
+  ["mc","In an if statement, the processing to be executed is written inside…",["( ) parentheses","{ } curly brackets","\" \" quotes","// comments"],1,"The condition goes in ( ) and the processing goes in { }."],
+  ["mc","When does an if statement execute its processing?",["Always","Only when the conditional expression is true","Only when it is false","Never"],1,"If the condition is false, the processing is skipped."],
+  ["mc","How many equal signs do you use to compare two values?",["One =","Two ==","Three ===","Four ===="],2,"=== compares. A single = assigns."],
+  ["tf","A conditional expression gives a result of true or false.",true,"console.log(science === 100) prints true or false."]
+ ],
+ c6: [
+  ["mc","What does else do?",["Runs when the if is true","Runs when the if is false","Always runs","Stops the program"],1,"else is the 'otherwise' branch."],
+  ["mc",'let n = 8; if (n % 2 === 0) { console.log("Even"); } else { console.log("Odd"); } prints:',["Even","Odd","Both","Nothing"],0,"8 % 2 is 0, so it is true: Even."],
+  ["mc","Does else need a condition in ( )?",["Yes, always","No, never","Only for numbers","Only for strings"],1,"else has no condition."],
+  ["mc",'let m = 40; if (m >= 50) { console.log("Pass"); } else { console.log("Try again"); } prints:',["Pass","Try again","Both","Nothing"],1,"40 >= 50 is false, so else runs."],
+  ["mc","How many branches of an if-else run each time?",["0","Exactly 1","Always 2","It depends"],1,"Exactly one."],
+  ["fill",'Type the output:  let n = 9; if (n % 2 === 0) { console.log("Even"); } else { console.log("Odd"); }',["Odd"],"9 % 2 is 1, so else runs."],
+  ["fill",'Type the output:  let t = 15; if (t > 20) { console.log("Hot"); } else { console.log("Cool"); }',["Cool"],"15 > 20 is false."],
+  ["tf","The if block and the else block can both run in one go.",false,"Only one of them runs."],
+  ["tf","else must come right after an if block.",true,"else cannot exist alone."],
+  ["fill","Type the output:  let egg = 10; if (egg === 0) { console.log(\"Go buy\"); } else { console.log(\"Still have\"); }",["Still have"],"egg is 10, not 0, so the else block runs."],
+  ["fill",'Type the output:  let num = 777; if (num === 777) { console.log("lucky"); } else { console.log("better luck next time"); }',["lucky"],"num is 777, so the if block runs."],
+  ["fill",'Type the output:  let math = 30; if (math <= 50) { console.log("Add homework"); } else { console.log("No homework"); }',["Add homework"],"30 <= 50 is true."],
+  ["fill",'Type the output:  let age = 15; if (age <= 16) { console.log("No entry"); } else { console.log("Entry allowed"); }',["No entry"],"15 <= 16 is true."],
+  ["fill",'Type the output:  let height = 130; if (height > 130) { console.log("Can ride"); } else { console.log("Cannot ride"); }',["Cannot ride"],"> does not include 130 itself, so the condition is false."],
+  ["mc","Which operator means “greater than or equal to”?",[">=","=>","=>=",">"],0,">= is greater than or equal to."],
+  ["mc","Which condition includes 16 itself?",["age < 16","age <= 16","age > 16","age === 17"],1,"<= means less than or equal to, so 16 is included."],
+  ["mc","What do comparison operators do?",["Add numbers","Compare the size of the left and right values","Print text","Declare variables"],1,"They compare the values on either side."],
+  ["tf","height > 130 is true when height is exactly 130.",false,"> does not include the number itself. Use >= to include it."],
+  ["tf","In if-else, the else block runs when the condition is false.",true,"Exactly one of the two blocks runs."]
+ ],
+ c7: [
+  ["mc","Which keyword adds another condition to an if?",["elseif","else if","also if","then"],1,"It is two words: else if."],
+  ["mc","In an if / else if / else chain, how many blocks run?",["All of them","At most one","Always two","None"],1,"Only the first true block runs, the rest are skipped."],
+  ["mc",'let score = 80; if (score >= 50) { console.log("Pass"); } else if (score >= 75) { console.log("Merit"); } else { console.log("Fail"); } prints:',["Pass","Merit","Fail","Pass and Merit"],0,"80 >= 50 is true first, so the rest are skipped."],
+  ["mc","What runs if no condition is true and there is a final else?",["Nothing","The else block","The first if","An error"],1,"else is the fallback."],
+  ["fill",'Type the output:  let n = 2; if (n === 1) { console.log("One"); } else if (n === 2) { console.log("Two"); } else { console.log("Other"); }',["Two"],"n === 1 is false, n === 2 is true."],
+  ["fill",'Type the output:  let g = 60; if (g >= 90) { console.log("A"); } else if (g >= 70) { console.log("B"); } else { console.log("C"); }',["C"],"60 is not >= 90 and not >= 70, so else runs."],
+  ["fill",'Type the output:  let x = 5; if (x > 10) { console.log("Big"); } else if (x > 3) { console.log("Medium"); } else { console.log("Small"); }',["Medium"],"5 > 10 is false, 5 > 3 is true."],
+  ["tf","An else if needs its own condition in ( ).",true,"Only else has no condition."],
+  ["tf","else if can be written before the first if.",false,"A chain always starts with if."],
+  ["fill",'Type the output:  let num = 3; if (num === 1) { console.log("A"); } else if (num === 2) { console.log("B"); } else if (num === 3) { console.log("C"); } else { console.log("D"); }',["C"],"num === 3 is the first condition that is true."],
+  ["fill",'Type the output:  let num = 58; if (num === 1) { console.log("Bicycle"); } else if (num === 2) { console.log("Tickets"); } else { console.log("Stickers"); }',["Stickers"],"Neither condition is true, so else runs."],
+  ["fill",'Type the output:  let people = 3; if (people >= 3) { console.log("20% off"); } else if (people >= 2) { console.log("10% off"); } else { console.log("retail price"); }',["20% off"],"The first condition is true, so the rest are skipped."],
+  ["fill",'Type the output:  let egg = 4; if (egg <= 10) { console.log("up to 10"); } else if (egg <= 5) { console.log("up to 5"); }',["up to 10"],"The first true condition runs. The second is never read."],
+  ["mc","What is it called when a computer runs a program from the top line to the bottom, in order?",["Sequential execution","Random execution","Commenting","Declaration"],0,"The computer reads the lines in order, from top to bottom."],
+  ["mc","96 of 100 raffle tickets win nothing. What is the best way to write that?",["96 else if lines","One final else","96 separate if lines","Delete them"],1,"One else handles every case that none of the conditions covered."],
+  ["mc","Which order of conditions is correct for “egg <= 3”, “egg <= 5”, “egg <= 10”?",["10, then 5, then 3","3, then 5, then 10","Any order works","5, 10, 3"],1,"Put the strictest (smallest) limit first, or the larger one will always win."],
+  ["tf","Once a condition is true, the lines after it in the chain are not executed.",true,"The program skips the remaining else if and else blocks."],
+  ["tf","Changing the order of the conditions can never change the output.",false,"Order matters, because the first true condition runs."]
+ ],
+ r5: [
+  ["mc","let science = 80; console.log(science === 80); prints:",["80","true","false","science"],1,"The comparison is correct, so it prints true."],
+  ["mc","Which operator means greater than or equal to?",[">=","=>","<=","==>"],0,">= means greater than or equal to."],
+  ["mc","To compare a variable with a number you use:",["=","===","=>","!"],1,"= assigns, === compares."],
+  ["mc","What does else if let you do?",["Repeat code","Check another condition","Declare a variable","Print text"],1,"It adds another condition to the chain."],
+  ["fill","Type the output:  console.log(10 <= 10);",["true"],"10 is less than or equal to 10."],
+  ["fill",'Type the output:  let test = 10; if (test <= 50) { console.log("Homework"); } else { console.log("No homework"); }',["Homework"],"10 <= 50 is true."],
+  ["fill",'Type the output:  let test = 77; if (test === 100) { console.log("Perfect score"); } else if (test >= 75) { console.log("Pass"); } else { console.log("Make-up exam"); }',["Pass"],"77 >= 75 is true."],
+  ["tf","console.log(5 === 5); prints true.",true,"Comparisons give true or false."],
+  ["tf","if (x = 5) compares x with 5.",false,"A single = assigns. Use === to compare."],
+  ["mc","Which is the correct way to write an if statement?",["if (score === 100) { console.log(\"Yes\"); }","if score === 100 { console.log(\"Yes\"); }","if { score === 100 } (console.log(\"Yes\"));","if (score === 100) (console.log(\"Yes\"));"],0,"The condition goes in ( ) and the processing in { }."],
+  ["mc","What does an if statement do when its condition is false?",["Runs the processing anyway","Skips the processing","Shows an error","Runs it twice"],1,"The processing inside { } is not executed."],
+  ["mc","Which condition means “age 16 or under”?",["age < 16","age <= 16","age > 16","age === 17"],1,"<= includes 16 itself."],
+  ["mc","What is sequential execution?",["The computer reads the program from the top line to the bottom","The computer reads the program from the bottom","The computer runs all lines at once","The computer skips the first line"],0,"Lines are read in order, from the top to the bottom."],
+  ["mc","Which operator includes the number itself?",[">","<",">=","!"],2,">= and <= include the number. > and < do not."],
+  ["fill",'Type the output:  let score = 50; if (score >= 50) { console.log("Pass"); } else { console.log("Fail"); }',["Pass"],"50 >= 50 is true."],
+  ["fill",'Type the output:  let n = 4; if (n % 2 === 0) { console.log("Even"); } else { console.log("Odd"); }',["Even"],"4 % 2 is 0, so the condition is true."],
+  ["fill",'Type the output:  let age = 12; if (age < 13) { console.log("Child"); } else { console.log("Teen"); }',["Child"],"12 < 13 is true."],
+  ["fill","Type the output:  let x = 5; console.log(x > 5);",["false"],"5 is not greater than 5."],
+  ["fill",'Type the output:  let temp = 25; if (temp > 30) { console.log("Hot"); } else if (temp > 20) { console.log("Warm"); } else { console.log("Cool"); }',["Warm"],"25 > 30 is false, 25 > 20 is true."],
+  ["fill",'Type the output:  let science = 60; if (science === 100) { console.log("Increased allowance!"); } else { console.log("Weeding the garden"); }',["Weeding the garden"],"60 is not 100, so the else block runs."],
+  ["fill",'Type the output:  let egg = 2; if (egg <= 3) { console.log("up to 3"); } else if (egg <= 5) { console.log("up to 5"); } else { console.log("more"); }',["up to 3"],"2 <= 3 is true first, so the rest are skipped."],
+  ["tf","In an if / else if / else chain, more than one block can run.",false,"Only the first true block runs."],
+  ["tf","The first true condition in an else if chain runs and the rest are skipped.",true,"That is why the order of the conditions matters."],
+  ["tf","You can use else if as many times as you need in one chain.",true,"There can be many else if parts, but only one if and at most one else."],
+  ["tf","A conditional expression gives the result true or false.",true,"For example, 80 === 100 is false."]
+ ],
+ c9: [
+  ["mc","What is the symbol && called, and what does it mean?",["Ampersand: and","Vertical bar: or","Slash: divide","Percent: remainder"],0,"&& is read as and: both conditions must be true."],
+  ["mc","What is the symbol || called, and what does it mean?",["Ampersand: and","Vertical bar: or","Colon: then","Dash: minus"],1,"|| is read as or: at least one condition must be true."],
+  ["mc","When is  A && B  true?",["When A is true","When B is true","When both A and B are true","When at least one is true"],2,"&& needs both conditions to be true."],
+  ["mc","When is  A || B  false?",["When both A and B are false","When A is false","When B is false","Never"],0,"|| is false only when both conditions are false."],
+  ["mc","Which condition means “age 12 or under, or age 65 or over”?",["age <= 12 && age >= 65","age <= 12 || age >= 65","age <= 12 || 65","age >= 12 || age <= 65"],1,"Use || because only one of the two needs to be true."],
+  ["fill",'Type the output:  let n = 7; if (n > 3 && n < 10) { console.log("In range"); } else { console.log("Out"); }',["In range"],"7 > 3 and 7 < 10 are both true."],
+  ["fill",'Type the output:  let n = 12; if (n > 3 && n < 10) { console.log("In range"); } else { console.log("Out"); }',["Out"],"12 < 10 is false, so && is false."],
+  ["fill",'Type the output:  let age = 70; if (age <= 12 || age >= 65) { console.log("30% off"); } else { console.log("full price"); }',["30% off"],"70 >= 65 is true, so || is true."],
+  ["fill",'Type the output:  let age = 30; if (age <= 12 || age >= 65) { console.log("30% off"); } else { console.log("full price"); }',["full price"],"Both conditions are false."],
+  ["fill",'Type the output:  let p = 3; let fee = 2000; if (p >= 2 && fee >= 3000) { console.log("20% off"); } else { console.log("no discount"); }',["no discount"],"fee >= 3000 is false, so && is false."],
+  ["fill",'Type the output:  let p = 3; let fee = 2000; if (p >= 2 || fee >= 3000) { console.log("10% off"); } else { console.log("no discount"); }',["10% off"],"p >= 2 is true, so || is true."],
+  ["tf","A && B is true only when both A and B are true.",true,"That is how and works."],
+  ["tf","A || B is true when at least one of A and B is true.",true,"That is how or works."],
+  ["tf","age <= 12 && age >= 65 can be true for some age.",false,"No age is both 12 or under and 65 or over."]
+ ],
+ c10: [
+  ["mc","What does the word for mean in a for statement?",["To repeat","To stop","To print","To compare"],0,"for means to repeat a process."],
+  ["mc","What are the three parts inside the ( ) of a for statement?",["Define variable; condition; update","Print; stop; start","Comment; if; else","Number; text; symbol"],0,"Define the variable, set the condition, update the variable."],
+  ["mc","What separates the parts inside the ( ) of a for statement?",["Semicolons ;","Commas ,","Slashes //","Quotes"],0,"Use ; between the parts, but not after the update part."],
+  ["mc","What does count++ do?",["Adds 1 to count","Subtracts 1","Doubles count","Resets count to 0"],0,"++ is the increment operator and adds 1."],
+  ["mc","count++ is the short form of…",["count = count + 1","count = count * 2","count = 0","count + 10"],0,"They do exactly the same thing."],
+  ["mc","Which variable name do programmers commonly use in a for statement?",["i","zzz","number1","x y"],0,"i, for index, is short and easy to read."],
+  ["mc","Where is the line break made when formatting an if statement?",["After { and before }","After every word","Before the semicolon","Only at the end"],0,"Break after the left curly bracket and before the right one."],
+  ["fill",'How many times is “Hi” printed?  for (let i = 0; i < 3; i++) { console.log("Hi"); }',["3"],"i is 0, 1, 2, so 3 times."],
+  ["fill",'How many times is “Hi” printed?  for (let i = 1; i < 3; i++) { console.log("Hi"); }',["2"],"i is 1, 2, so 2 times."],
+  ["fill",'How many times is “Hi” printed?  for (let i = 0; i < 5; i++) { console.log("Hi"); }',["5"],"i is 0, 1, 2, 3, 4, so 5 times."],
+  ["fill","Type the output:  let n = 0; n++; n++; console.log(n);",["2"],"Each n++ adds 1."],
+  ["fill","Type the three numbers with spaces:  for (let i = 0; i < 3; i++) { console.log(i); }",["0 1 2"],"i takes the values 0, 1 and 2."],
+  ["fill","Type the output:  let total = 0; for (let i = 0; i < 4; i++) { total = total + 1; } console.log(total);",["4"],"The loop adds 1 four times."],
+  ["tf","A semicolon is needed after the update part, for example i++;",false,"Do not put ; after the update part."],
+  ["tf","A for statement repeats the processing written inside { }.",true,"The process in the curly brackets is repeated."],
+  ["tf","Repeating a process one million times is always safe.",false,"Very large numbers can slow or crash the computer."]
+ ],
+ r9: [
+  ["mc","Which operator is read as “and” and called the ampersand?",["&&","||","!!","=="],0,"&& joins two conditions that must both be true."],
+  ["mc","Which operator is read as “or” and called the vertical bar?",["&&","||","//","=>"],1,"|| needs at least one condition to be true."],
+  ["mc","Which condition means “age 18 or under AND at least 5 people”?",["age <= 18 && numberOfPeople >= 5","age <= 18 || numberOfPeople >= 5","age >= 18 && numberOfPeople <= 5","age <= 18 && numberOfPeople <= 5"],0,"Use <= 18, >= 5 and && for “and”."],
+  ["mc","Which condition means “age 15 or under OR age 70 or over”?",["age <= 15 && age >= 70","age <= 15 || age >= 70","age >= 15 || age <= 70","age <= 15 || 70"],1,"No age is both, so use ||. Each side is a full condition."],
+  ["mc","In a for statement, what does i++ do?",["Adds 1 to i after each repetition","Subtracts 1 from i","Prints i","Stops the loop"],0,"i++ is the same as i = i + 1."],
+  ["mc","Which for statement repeats a process 5 times?",["for (let i = 0; i < 5; i++)","for (let i = 0; i < 50; i++)","for (let i = 5; i < 5; i++)","for (let i = 0; i > 5; i++)"],0,"i takes 0, 1, 2, 3, 4: five values."],
+  ["mc","How do you change the number of repetitions in a for statement?",["Change the number in the condition","Change the word for","Add more semicolons","Delete the curly brackets"],0,"For example, change i < 10 to i < 3."],
+  ["mc","What separates the parts inside the ( ) of a for statement?",["Semicolons ;","Commas ,","Colons :","Nothing"],0,"Use ; between the parts, but not after the update part."],
+  ["mc","Where do you break the line in a long if or for statement?",["After { and before }","After every word","Only after the last }","Before each ("],0,"A line break after { and before } makes the program easy to read."],
+  ["mc","What is indentation for?",["Making code easier to read","Making code run faster","Adding comments","Declaring variables"],0,"Spaces at the start of a line show where each part begins and ends."],
+  ["fill",'Type the output:  let age = 15; if (age <= 15 || age >= 70) { console.log("Discounts available"); } else { console.log("None"); }',["Discounts available"],"15 <= 15 is true, so || is true."],
+  ["fill",'Type the output:  let age = 15; let n = 7; if (age <= 18 && n >= 5) { console.log("Student group discount"); } else { console.log("No discount"); }',["Student group discount"],"Both conditions are true."],
+  ["fill",'Type the output:  let age = 20; let n = 7; if (age <= 18 && n >= 5) { console.log("Student group discount"); } else { console.log("No discount"); }',["No discount"],"age <= 18 is false, so && is false."],
+  ["fill",'Type the output:  let a = 3; let b = 8; if (a > 5 || b > 5) { console.log("Yes"); } else { console.log("No"); }',["Yes"],"b > 5 is true, so || is true."],
+  ["fill",'Type the output:  let a = 3; let b = 8; if (a > 5 && b > 5) { console.log("Yes"); } else { console.log("No"); }',["No"],"a > 5 is false, so && is false."],
+  ["fill","How many times does the loop run?  for (let i = 0; i < 10; i++) { ... }",["10"],"i is 0 to 9: ten values."],
+  ["fill","How many times does the loop run?  for (let i = 2; i < 5; i++) { ... }",["3"],"i is 2, 3, 4: three values."],
+  ["fill","Type the four numbers with spaces:  for (let i = 0; i < 4; i++) { console.log(i); }",["0 1 2 3"],"i takes the values 0, 1, 2 and 3."],
+  ["fill","Type the output:  let sum = 0; for (let i = 1; i < 4; i++) { sum = sum + i; } console.log(sum);",["6"],"1 + 2 + 3 = 6."],
+  ["fill","Type the output:  let x = 5; x++; x++; console.log(x);",["7"],"Each x++ adds 1."],
+  ["tf","A && B is true when at least one of A and B is true.",false,"That describes ||. && needs both to be true."],
+  ["tf","A || B is false only when both A and B are false.",true,"If either is true, || is true."],
+  ["tf","You must put a semicolon after the update part of a for statement, such as i++;",false,"Do not put ; after the update part."],
+  ["tf","for (let i = 1; i < 3; i++) repeats the process 3 times.",false,"i is 1 and 2, so it repeats 2 times."],
+  ["tf","Repeating a process 100,000 times can slow or crash the computer.",true,"Very large numbers use a lot of the computer’s energy."]
+ ],
+ c12: [
+  ["mc","What is a function?",["A predefined process that takes values, performs processing and returns a result","A kind of comment","A type of variable","A symbol for comparing values"],0,"A function performs a predefined process in a flash."],
+  ["mc","In Math.round(9.6), what is 9.6 called?",["The argument","The return value","The function name","A comment"],0,"The value given to the function is the argument."],
+  ["mc","In Math.round(9.6), what is the result 10 called?",["The argument","The return value","The variable","The operator"],1,"The value the function gives back is the return value."],
+  ["mc","Which line rounds 9.6 correctly?",["console.log(Math.round(9.6));","console.log(math.round(9.6));","console.log(Math.Round(9.6));","console.log(round(9.6));"],0,"Math has a capital M and round is all lowercase."],
+  ["mc","Why does math.round(9.6) cause an error?",["JavaScript is case-sensitive","Round needs a capital R","9.6 is not a number","It needs quotes"],0,"The function is called Math, with a capital M."],
+  ["mc","What does Math.max(5, 10, 50) do?",["Returns the largest value","Returns the smallest value","Adds the values","Rounds the values"],0,"Max means maximum, the largest value."],
+  ["mc","Which function returns the smallest of several values?",["Math.min","Math.max","Math.round","Math.small"],0,"Math.min returns the minimum value."],
+  ["mc","How do you separate several values inside a function’s brackets?",["With commas ,","With semicolons ;","With colons :","With dots ."],0,"For example, Math.max(5, 10, 50)."],
+  ["mc","Which keyword do you write to create your own function?",["function","create","make","define"],0,"function split3(total) { ... }"],
+  ["mc","What does the word return do inside a function?",["Gives the result back","Prints the result in the console","Deletes the variable","Repeats the function"],0,"return sends the result back as the return value."],
+  ["mc","Where are the actions (processing) of a function written?",["Inside { }","Inside ( )","Inside quotes","After the semicolon"],0,"The curly brackets hold what the function does."],
+  ["mc","After creating function split5(total), what must you do to use it?",["Call it, for example split5(12500)","Nothing, it runs by itself","Write it twice","Put it in a comment"],0,"A function runs only when you call it with an argument."],
+  ["fill","Type the output:  console.log(Math.round(10.6));",["11"],"The digit after the point is 6, so it rounds up."],
+  ["fill","Type the output:  console.log(Math.round(9.3));",["9"],"The digit after the point is 3, so it rounds down."],
+  ["fill","Type the output:  console.log(Math.round(2.5));",["3"],"5 or more rounds up."],
+  ["fill","Type the output:  console.log(Math.max(3, 9, 4));",["9"],"9 is the largest value."],
+  ["fill","Type the output:  console.log(Math.min(3, 9, 4));",["3"],"3 is the smallest value."],
+  ["fill","Type the output:  function triple(n) { return n * 3; } console.log(triple(4));",["12"],"4 × 3 = 12 is returned."],
+  ["fill","Type the output:  function split3(total) { let result = total / 3; return result; } console.log(split3(2700));",["900"],"2700 ÷ 3 = 900."],
+  ["fill","Type the output:  function split5(total) { let result = total / 5; return result; } console.log(split5(12500));",["2500"],"12500 ÷ 5 = 2500."],
+  ["tf","Math.round(9.4) gives 10.",false,"The digit after the point is 4, so it rounds down to 9."],
+  ["tf","Math.max can take more than two values.",true,"You can pass as many values as you like, separated by commas."],
+  ["tf","A function you write runs as soon as it is written, even if you never call it.",false,"You must call the function to run it."],
+  ["tf","The values we pass into a function are called arguments.",true,"The result it gives back is the return value."],
+  ["tf","Function names are case-sensitive, so Math and math are different.",true,"Writing math.round causes an error."]
+ ],
+ c13: [
+  ["mc","In function sum(num1, num2), what are num1 and num2?",["Arguments","Return values","Comments","Operators"],0,"They are the arguments: the values passed into the function."],
+  ["mc","How do you write two arguments in a function?",["Separate them with a comma","Separate them with a semicolon","Write them in { }","Write them in quotes"],0,"For example, function sum(num1, num2)."],
+  ["mc","What does Math.floor do?",["Rounds down to the nearest integer","Rounds off to the nearest integer","Finds the largest value","Returns a random value"],0,"Math.floor always rounds down."],
+  ["mc","What is the difference between Math.round and Math.floor?",["Math.round goes up when the first decimal digit is 5 or more; Math.floor always goes down","They always give the same result","Math.floor goes up; Math.round goes down","Math.round only works on integers"],0,"Compare Math.round(5.5) = 6 with Math.floor(5.5) = 5."],
+  ["mc","What range of values does Math.random() return?",["0 or more, and less than 1","1 to 10","0 to 100","-1 to 1"],0,"From 0.0000… up to 0.99999…, never exactly 1."],
+  ["mc","Which value could Math.random() return?",["0.7631","1","7.3","-0.5"],0,"It is always 0 or more and less than 1."],
+  ["mc","What does Math.random() * 10 return?",["A decimal from 0 up to (not including) 10","A whole number from 1 to 10","Always 10","A whole number from 0 to 9"],0,"Multiplying by 10 stretches the range, but it is still a decimal."],
+  ["mc","Which gives a random whole number from 0 to 9?",["Math.floor(Math.random() * 10)","Math.random() * 10","Math.round(10)","Math.floor(10)"],0,"Math.floor cuts off the decimals."],
+  ["mc","What is wrong with  console.log(math.random());",["The M must be a capital letter","random needs a capital R","It needs an argument","Nothing is wrong"],0,"The function is Math.random() with a capital M."],
+  ["mc","What does “random” mean?",["The result cannot be predicted","The result is always 0","The result is always the same","The result is always an integer"],0,"A random result is different and unpredictable each time."],
+  ["fill","Type the output:  function sum(num1, num2) { let result = num1 + num2; return result; } console.log(sum(10, 20));",["30"],"10 + 20 = 30."],
+  ["fill","Type the output:  console.log(Math.round(10.4));",["10"],"The first decimal digit is 4, so it rounds down."],
+  ["fill","Type the output:  console.log(Math.floor(5.5));",["5"],"Math.floor rounds down."],
+  ["fill","Type the output:  console.log(Math.round(5.5));",["6"],"5 or more rounds up."],
+  ["fill","Type the output:  console.log(Math.floor(7.8));",["7"],"Math.floor always rounds down."],
+  ["fill","Type the output:  console.log(Math.round(7.8));",["8"],"The first decimal digit is 8, so it rounds up."],
+  ["fill","Type the output:  console.log(Math.floor(2.9) + Math.round(2.9));",["5"],"2 + 3 = 5."],
+  ["fill","Type the output:  console.log(Math.max(5, 50));",["50"],"50 is the larger value."],
+  ["fill","Type the output:  console.log(Math.floor(Math.random()));",["0"],"Math.random() is always less than 1, so rounding down gives 0."],
+  ["tf","Math.random() can return exactly 1.",false,"It returns values less than 1."],
+  ["tf","Math.random() returns the same number every time you call it.",false,"The result is different and unpredictable each time."],
+  ["tf","Math.floor(5.9) is 6.",false,"Math.floor always rounds down, so it is 5."],
+  ["tf","Math.round and Math.floor always return the same value.",false,"For example, Math.round(5.5) is 6 but Math.floor(5.5) is 5."],
+  ["tf","Math.floor(Math.random() * 10) can return 10.",false,"The biggest result is 9."],
+  ["tf","Functions can be combined with other functions.",true,"For example, Math.floor(Math.random() * 10)."]
+ ],
+ r12: [
+  ["mc","Which function rounds off a number to the nearest integer?",["Math.round","Math.floor","Math.max","Math.random"],0,"Math.round rounds up on 5 or more and down on 4 or less."],
+  ["mc","Which function always rounds down to the nearest integer?",["Math.floor","Math.round","Math.min","Math.sum"],0,"floor: the decimal part is pushed down to the floor."],
+  ["mc","Which function returns the largest of several values?",["Math.max","Math.min","Math.round","Math.random"],0,"max is short for maximum."],
+  ["mc","Which function returns the smallest of several values?",["Math.min","Math.max","Math.floor","Math.large"],0,"min is short for minimum."],
+  ["mc","Which function returns a random decimal that is 0 or more and less than 1?",["Math.random","Math.round","Math.floor","Math.max"],0,"Math.random() has no argument."],
+  ["mc","What is the value you give to a function called?",["The argument","The return value","The comment","The operator"],0,"For example, 9.6 in Math.round(9.6)."],
+  ["mc","What is the result a function gives back called?",["The return value","The argument","The variable","The loop"],0,"For example, 10 from Math.round(9.6)."],
+  ["mc","Which keyword creates your own function?",["function","return","let","for"],0,"function split3(total) { ... }"],
+  ["mc","Which keyword gives the result back from a function?",["return","output","back","give"],0,"return result; sends the value back."],
+  ["mc","Why is Math.floor used with Math.random() * 10?",["To remove the decimals and get a whole number","To make the number bigger","To make the number random","To avoid an error"],0,"Math.floor cuts off the decimal part."],
+  ["mc","Which gives a random whole number from 1 to 6, like a dice?",["Math.floor(Math.random() * 6) + 1","Math.random() * 6","Math.floor(Math.random() * 7)","Math.round(6)"],0,"0 to 5 plus 1 gives 1 to 6."],
+  ["mc","Why does math.round(2.5) give an error?",["The M must be a capital letter","2.5 is not allowed","round needs a capital R","The function needs two arguments"],0,"Function names are case-sensitive."],
+  ["mc","After writing function sum(num1, num2) { ... }, what must you do to use it?",["Call it, for example sum(10, 20)","Nothing, it runs by itself","Write it again","Put it in a comment"],0,"A function runs only when you call it."],
+  ["fill","Type the output:  console.log(Math.round(3.5));",["4"],"5 or more rounds up."],
+  ["fill","Type the output:  console.log(Math.floor(3.5));",["3"],"floor always rounds down."],
+  ["fill","Type the output:  console.log(Math.round(8.2));",["8"],"The first decimal digit is 2, so it rounds down."],
+  ["fill","Type the output:  console.log(Math.max(2, 9, 6));",["9"],"9 is the largest."],
+  ["fill","Type the output:  console.log(Math.min(2, 9, 6));",["2"],"2 is the smallest."],
+  ["fill","Type the output:  function average(a, b) { return (a + b) / 2; } console.log(average(10, 20));",["15"],"(10 + 20) / 2 = 15."],
+  ["fill","Type the output:  function area(w, h) { return w * h; } console.log(area(4, 5));",["20"],"4 × 5 = 20."],
+  ["fill","Type the output:  function sq(n) { let r = n * n; return r; } console.log(sq(6));",["36"],"6 × 6 = 36."],
+  ["fill","Type the output:  console.log(Math.max(Math.floor(7.8), Math.round(2.6)));",["7"],"max of 7 and 3 is 7."],
+  ["fill","Type the output:  console.log(Math.min(12, Math.round(3.5), Math.floor(9.9)));",["4"],"min of 12, 4 and 9 is 4."],
+  ["fill","Type the output:  console.log(Math.round(Math.floor(4.9) + 0.5));",["5"],"floor gives 4, plus 0.5 is 4.5, which rounds to 5."],
+  ["fill","Type the output:  console.log(Math.floor(Math.random() * 1));",["0"],"The value is always less than 1, so rounding down gives 0."],
+  ["tf","Math.random() can return exactly 1.",false,"It returns values less than 1."],
+  ["tf","Math.floor(9.99) is 9.",true,"floor always rounds down."],
+  ["tf","Math.Round (with a capital R) works the same as Math.round.",false,"Function names are case-sensitive."],
+  ["tf","Math.round(7.5) is 8.",true,"5 or more rounds up."],
+  ["tf","Math.max can compare only two values.",false,"You can pass as many values as you like."],
+  ["tf","Functions can be combined, such as Math.floor(Math.random() * 10).",true,"The result of one function can be used by another."]
+ ],
+ c15: [
+  ["mc","How do you assign characters to a variable?",["Enclose them in \" \"","Write them without quotes","Enclose them in ( )","Enclose them in { }"],0,"Characters must be inside double quotation marks."],
+  ["mc","Which of these is a string?",['"1+1"',"1+1","10","3000"],0,"Anything enclosed in \" \" is a string."],
+  ["mc","Which of these is a numerical value?",["10",'"10"','"ten"','"1000 codycoins"'],0,"A value without quotes is a numerical value."],
+  ["mc","What does console.log(\"1+1\"); print?",["1+1","2","11","Error"],0,"It is a string, so it is printed as it is."],
+  ["mc","What does console.log(1+1); print?",["2","1+1","11","Error"],0,"It is a calculation, so the result 2 is printed."],
+  ["mc","Which keyword tells you the data type of a value?",["typeof","type","datatype","kind"],0,"Write typeof, a space, then the value."],
+  ["mc","What does console.log(typeof 100); print?",["number","string","100","Error"],0,"100 has no quotes, so it is a numerical value."],
+  ["mc",'What does console.log(typeof "100"); print?',["string","number","100","NaN"],0,"It is in quotes, so it is a string."],
+  ["mc","Which operator checks that BOTH the value and the data type are the same?",["===","==","=","!="],0,"=== is the strict equality operator."],
+  ["mc","What is the name of the == operator?",["Equality operator","Strict equality operator","Increment operator","Logical operator"],0,"== is the equality operator. === is the strict equality operator."],
+  ["mc",'What does Number("100") do?',["Changes the string to a numerical value","Changes the number to a string","Rounds 100","Finds the largest number"],0,"Number( ) converts a string to a numerical value."],
+  ["mc","What does String(100) do?",["Changes the numerical value to a string","Changes the string to a number","Prints 100 twice","Rounds 100"],0,"String( ) converts a value to a string."],
+  ["mc","What does NaN stand for?",["Not a Number","New and Next","No assigned Name","Number and Name"],0,"The value could not be changed to a number."],
+  ["fill","Type the output:  console.log(typeof 500);",["number"],"500 is a numerical value."],
+  ["fill",'Type the output:  console.log(typeof "Hello");',["string"],"Text in quotes is a string."],
+  ["fill",'Type the output:  console.log(typeof "500");',["string"],"The quotes make it a string."],
+  ["fill",'Type the output:  console.log(1 == "1");',["true"],"== compares only the value, and both are 1."],
+  ["fill",'Type the output:  console.log(1 === "1");',["false"],"The types are different: number and string."],
+  ["fill","Type the output:  console.log(100 === 500);",["false"],"The values are different."],
+  ["fill",'Type the output:  console.log("Good morning" === "Good morning");',["true"],"The value and type are the same."],
+  ["fill",'Type the output:  console.log("Good morning" === "Good night");',["false"],"The values are different."],
+  ["fill",'Type the output:  console.log(Number("10") + 5);',["15"],"Number(\"10\") is 10, and 10 + 5 = 15."],
+  ["fill","Type the output:  console.log(String(5) + String(5));",["55"],"Both are strings, so + joins them."],
+  ["fill",'Type the output:  console.log(Number("Hello"));',["NaN"],"“Hello” cannot be changed to a number."],
+  ["fill",'Type the output:  console.log("5+7");',["5+7"],"It is a string, so it is printed as it is."],
+  ["fill","Type the output:  console.log(5+7);",["12"],"It is a calculation."],
+  ["fill","Type the output:  console.log(typeof String(500));",["string"],"String( ) makes it a string."],
+  ["tf",'The value "100" (in quotes) is a numerical value.',false,"Anything inside \" \" is a string."],
+  ["tf","1 == \"1\" is true because == ignores the data type.",true,"== compares only the value."],
+  ["tf","=== returns true only when both the value and the type are the same.",true,"That is why it is called strict equality."],
+  ["tf",'Number("Hello") changes “Hello” into 0.',false,"The result is NaN, which means Not a Number."],
+  ["tf","You can assign characters, such as \"1000 codycoins\", to a variable.",true,"Characters enclosed in \" \" can be assigned to variables."]
+ ],
+ c16: [
+  ["mc","What is an array?",["A group of boxes in a row that holds many values under one name","A single box that holds one value","A kind of comment","A symbol used to compare values"],0,"An array holds multiple values in one variable."],
+  ["mc","Which line creates an array?",["let tempList = [36, 36, 26];","let tempList = (36, 36, 26);","let tempList = {36, 36, 26};","let tempList = 36, 36, 26;"],0,"Use square brackets with commas between the values."],
+  ["mc","What goes around the values of an array?",["Square brackets [ ]","Parentheses ( )","Curly brackets { }","Quotes \" \""],0,"Arrays use square brackets."],
+  ["mc","What separates the values in an array?",["Commas","Semicolons","Colons","Dots"],0,"For example [5, 2, 4]."],
+  ["mc","What is the index of the first value in an array?",["0","1","2","-1"],0,"Counting starts from 0."],
+  ["mc","Which gets the temperature on day 5 of tempList?",["tempList[4]","tempList[5]","tempList(5)","tempList.5"],0,"Day 5 is index 4."],
+  ["mc","In [10, 20, 30], which index gives 30?",["2","3","1","30"],0,"The indexes are 0, 1 and 2."],
+  ["mc","What does console.log(tempList); print?",["All the values in the array","Only the first value","Only the length","The word tempList"],0,"Writing just the variable name shows every value."],
+  ["mc","What does tempList.length give?",["The number of boxes (values) in the array","The biggest value","The total of the values","The first value"],0,"length is the number of boxes."],
+  ["mc","Which is a good variable name for “run logs”?",["runLogs","run logs","run-logs","1runLogs"],0,"No spaces, and a capital letter starts the next word."],
+  ["mc","In the loop  for (let i = 0; i < 7; i++) { total = total + tempList[i]; }  what does i do?",["It is the index that goes 0 to 6","It stores the total","It is the array length","It is the average"],0,"i picks each box in turn."],
+  ["mc","How do you find the average of the values in an array?",["Total ÷ number of values","Total × number of values","Largest − smallest","The first value"],0,"Add them all up, then divide by how many there are."],
+  ["fill","Type the output:  let a = [5, 8, 12]; console.log(a[1]);",["8"],"Index 1 is the second value."],
+  ["fill","Type the output:  let a = [5, 8, 12]; console.log(a[0]);",["5"],"Index 0 is the first value."],
+  ["fill","Type the output:  let a = [5, 8, 12]; console.log(a[0] + a[2]);",["17"],"5 + 12 = 17."],
+  ["fill","Type the output:  let a = [4, 6, 10]; console.log(a.length);",["3"],"There are 3 boxes."],
+  ["fill","Type the output:  let t = [36, 36, 26, 27, 28, 33, 36]; console.log(t[4]);",["28"],"Index 4 is the fifth value."],
+  ["fill","Type the output:  let a = [3, 6, 9]; let total = 0; for (let i = 0; i < 3; i++) { total = total + a[i]; } console.log(total);",["18"],"3 + 6 + 9 = 18."],
+  ["fill","Type the output:  let a = [3, 6, 9]; let total = 0; for (let i = 0; i < 3; i++) { total = total + a[i]; } console.log(total / 3);",["6"],"The average is 18 ÷ 3 = 6."],
+  ["fill","Type the total:  let runLogs = [5, 2, 4, 1, 3, 3]; add up all the values.",["18"],"5 + 2 + 4 + 1 + 3 + 3 = 18."],
+  ["fill","Type the output (challenge):  let n = [1, 2, 3, 4, 5]; console.log(n[n.length - 1]);",["5"],"length is 5, so n[4] is the last value."],
+  ["tf","The first index of an array is 1.",false,"The index starts from 0."],
+  ["tf","The values in an array are separated by commas.",true,"For example [36, 36, 26]."],
+  ["tf","The length of an array is the biggest value in it.",false,"The length is the number of boxes."],
+  ["tf","In an array with 7 values, tempList[7] is the last value.",false,"The last index is 6. tempList[7] does not exist."],
+  ["tf","You write tempList.length() with brackets after length.",false,"Write tempList.length with no brackets."],
+  ["tf","A normal variable holds one value, but an array can hold many values.",true,"That is the big difference between them."],
+  ["tf","Adding more values to an array makes its length bigger.",true,"More boxes means a longer array."]
+ ],
+ r15: [
+  ["mc","Which of these is a string?",['"42"',"42","42 + 1","4.2"],0,"Anything inside \" \" is a string."],
+  ["mc","Which operator compares both the value and the data type?",["===","==","=","<="],0,"=== is the strict equality operator."],
+  ["mc",'What does Number("Hello") give?',["NaN","0","Hello","Error"],0,"NaN means Not a Number."],
+  ["mc","Which function changes a numerical value into a string?",["String()","Number()","typeof","Math.round()"],0,"String(100) gives the string “100”."],
+  ["mc","What does typeof 3.14 give?",["number","string","decimal","float"],0,"Without quotes it is a numerical value."],
+  ["mc","Which line assigns characters to a variable?",['let name = "Sara";',"let name = Sara;","let name = (Sara);","let name = [Sara];"],0,"Characters need double quotation marks."],
+  ["mc","What is the index of the third value in an array?",["2","3","1","0"],0,"The index starts at 0."],
+  ["mc","Which gives the number of boxes in the array list?",["list.length","list[length]","length(list)","list.size"],0,"Write .length after the variable name."],
+  ["mc","What does console.log(list); print for an array?",["All the values","Only the first value","Only the length","The word list"],0,"Writing only the variable name shows every value."],
+  ["mc","In a for loop that reads an array, what is i used for?",["It is the index of each box","It is the total","It is the length","It is the average"],0,"i goes 0, 1, 2 … so list[i] reads each box."],
+  ["mc","Which array has the larger length?",["[1, 2, 3]","[100000, 200000]","They are the same","Cannot tell"],0,"Length counts the boxes: 3 is more than 2."],
+  ["mc","What goes inside the square brackets after an array name, as in list[2]?",["The index","The length","The total","The data type"],0,"The index picks one box."],
+  ["mc","What is the data type of the value 1+1 in console.log(1+1)?",["number (the calculation result is 2)","string","array","NaN"],0,"It is a calculation without quotes, so the result is a numerical value."],
+  ["mc","What is the last index of an array with 8 values?",["7","8","9","0"],0,"The indexes run from 0 to length − 1."],
+  ["fill","Type the output:  console.log(typeof 7);",["number"],"7 has no quotes."],
+  ["fill",'Type the output:  console.log(typeof "7");',["string"],"The quotes make it a string."],
+  ["fill",'Type the output:  console.log(1 == "1");',["true"],"== compares only the value."],
+  ["fill",'Type the output:  console.log(1 === "1");',["false"],"The types are different."],
+  ["fill",'Type the output:  console.log("abc" === "abc");',["true"],"The value and type are the same."],
+  ["fill",'Type the output:  console.log(Number("25") + 5);',["30"],"25 + 5 = 30."],
+  ["fill","Type the output:  console.log(String(25) + 5);",["255"],"String(25) is “25”, and + joins the strings."],
+  ["fill","Type the output:  console.log(typeof String(9));",["string"],"String( ) makes a string."],
+  ["fill",'Type the output:  console.log("2" + "3");',["23"],"Two strings are joined."],
+  ["fill","Type the output:  let a = [2, 4, 6, 8]; console.log(a[3]);",["8"],"Index 3 is the fourth value."],
+  ["fill","Type the output:  let a = [2, 4, 6, 8]; console.log(a.length);",["4"],"There are 4 boxes."],
+  ["fill","Type the output:  let a = [2, 4, 6, 8]; console.log(a[1] + a[2]);",["10"],"4 + 6 = 10."],
+  ["fill","Type the output:  let a = [2, 4, 6, 8]; let t = 0; for (let i = 0; i < a.length; i++) { t = t + a[i]; } console.log(t);",["20"],"2 + 4 + 6 + 8 = 20."],
+  ["fill","Type the output:  let a = [2, 4, 6, 8]; let t = 0; for (let i = 0; i < a.length; i++) { t = t + a[i]; } console.log(t / a.length);",["5"],"20 ÷ 4 = 5."],
+  ["fill","Type the output:  let b = [5, 9]; console.log(b[b.length - 1]);",["9"],"b.length is 2, so b[1] is the last value."],
+  ["tf",'The value "100" (in quotes) is a numerical value.',false,"It is a string."],
+  ["tf","=== compares the value and the data type.",true,"That is why it is called strict equality."],
+  ["tf","The first index of an array is 1.",false,"The index starts at 0."],
+  ["tf","The length of an array is the number of boxes it has.",true,"Adding values makes the length bigger."],
+  ["tf",'Number("10") returns the string "10".',false,"It returns the numerical value 10."],
+  ["tf",'typeof "1+1" is string.',true,"Anything inside quotes is a string."],
+  ["tf","An array can hold many values under one name.",true,"That is what makes arrays useful."],
+  ["tf","a[a.length] is the last value of the array a.",false,"The last value is a[a.length - 1]."]
+ ]
+};
+const st = {}, TOTAL = Object.values(quiz).reduce((n, a) => n + a.length, 0);
+function refresh() {
+  let r = 0, d = 0;
+  for (const k in st) { r += st[k].r; d += st[k].d; }
+  $("total").textContent = `Score: ${r} / ${d}`;
+  $("bar").style.width = (d / TOTAL * 100) + "%";
+}
+const norm = t => t.toLowerCase().replace(/["'\s]/g, "");
+function build(id) {
+  const box = $("q-" + id); box.innerHTML = ""; st[id] = { r: 0, d: 0 };
+  const sc = document.createElement("p"); sc.className = "score";
+  const upd = () => { sc.textContent = `This chapter: ${st[id].r} / ${quiz[id].length} correct`; refresh(); };
+  quiz[id].forEach(([t, q, a, b, c], i) => {
+    const d = document.createElement("div"); d.className = "q";
+    const tag = document.createElement("small"); tag.textContent = { mc: "Choose", fill: "Type the answer", tf: "True or false" }[t];
+    const p = document.createElement("p"); p.textContent = `${i + 1}. ${q}`;
+    const fb = document.createElement("p"); fb.className = "fb";
+    d.append(tag, p);
+    const end = (ok, why, ans) => {
+      st[id].d++; if (ok) st[id].r++;
+      fb.className = "fb " + (ok ? "ok" : "no");
+      fb.textContent = (ok ? "✅ Correct! " : `❌ Not quite. The answer is ${ans}. `) + why; upd();
+    };
+    if (t === "fill") {
+      const inp = document.createElement("input"); inp.className = "w"; inp.placeholder = "Your answer";
+      const go = document.createElement("button"); go.className = "btn"; go.textContent = "Check";
+      const check = () => {
+        if (!inp.value.trim()) return;
+        inp.disabled = go.disabled = true;
+        end(a.some(x => norm(x) === norm(inp.value)), b, a[0]);
+      };
+      go.onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); };
+      d.append(inp, go);
+    } else {
+      const opts = t === "tf" ? ["True", "False"] : a, right = t === "tf" ? (a ? 0 : 1) : b, why = t === "tf" ? b : c;
+      opts.forEach((o, j) => {
+        const bt = document.createElement("button"); bt.className = "opt"; bt.textContent = o;
+        bt.onclick = () => {
+          d.querySelectorAll(".opt").forEach(x => x.disabled = true);
+          d.querySelectorAll(".opt")[right].classList.add("right");
+          if (j !== right) bt.classList.add("wrong");
+          end(j === right, why, opts[right]);
+        };
+        d.append(bt);
+      });
+    }
+    d.append(fb); box.append(d);
+  });
+  const again = document.createElement("button"); again.className = "btn alt"; again.textContent = "Try this chapter again";
+  again.onclick = () => build(id);
+  box.append(sc, again); upd();
+}
+Object.keys(quiz).forEach(build);
+
+/* ---------- Lesson 1 coding tasks ---------- */
+const ex = [
+ {task:'(1) Change “Write the program on the line below.” into a comment.\n(2) Output “Good evening” to the console.',start:'Write the program on the line below.\n',exp:"Good evening",re:/^\s*\/\//m,miss:"Start the first line with // to make it a comment.",hint:'// Write the program on the line below.\nconsole.log("Good evening");'},
+ {task:'Output “Bread and coffee for 350 codycoins”. Let the computer calculate 200 + 150.',start:'',exp:"Bread and coffee for 350 codycoins",re:/200\s*\+\s*150/,miss:"Use the calculation (200 + 150) inside your console.log.",hint:'console.log("Bread and coffee for " + (200 + 150) + " codycoins");'},
+ {task:'(1) Declare the variable num. (2) Assign 2 to num. (3) Assign num plus 8 to num. (4) Output num.',start:'',exp:"10",re:/let\s+num/,miss:"Declare it with let num;",hint:'let num;\nnum = 2;\nnum = num + 8;\nconsole.log(num);'}
+];
+const ex9 = [
+ {task:'Declare numberOfPeople as 3 and fee as 3500. If numberOfPeople is 2 or more AND fee is 3000 or more, output “20% off”.',start:'',exp:"20% off",re:/&&/,miss:"join the two conditions with &&.",hint:'let numberOfPeople = 3;\nlet fee = 3500;\nif (numberOfPeople >= 2 && fee >= 3000) { console.log("20% off"); }'},
+ {task:'Declare numberOfPeople as 3 and fee as 2500. If numberOfPeople is 2 or more OR fee is 3000 or more, output “10% off”.',start:'',exp:"10% off",re:/\|\|/,miss:"join the two conditions with ||.",hint:'let numberOfPeople = 3;\nlet fee = 2500;\nif (numberOfPeople >= 2 || fee >= 3000) { console.log("10% off"); }'},
+ {task:'Declare numberOfPeople as 2 and fee as 3500. If numberOfPeople is 2 or more AND fee is 3000 or more, output “Free mug”.',start:'',exp:"Free mug",re:/&&/,miss:"use && between the conditions.",hint:'let numberOfPeople = 2;\nlet fee = 3500;\nif (numberOfPeople >= 2 && fee >= 3000) { console.log("Free mug"); }'},
+ {task:'Declare age as 10. If age is 12 or under OR 65 or over, output “30% off”.',start:'',exp:"30% off",re:/age\s*<=\s*12\s*\|\|\s*age\s*>=\s*65/,miss:"use age <= 12 || age >= 65.",hint:'let age = 10;\nif (age <= 12 || age >= 65) { console.log("30% off"); }'},
+ {task:'Declare age as 15 and write the same if statement. Nothing should be output, because 15 is not eligible.',start:'',exp:"",re:/age\s*<=\s*12\s*\|\|\s*age\s*>=\s*65/,miss:"use age <= 12 || age >= 65.",hint:'let age = 15;\nif (age <= 12 || age >= 65) { console.log("30% off"); }'}
+];
+const ex17 = [
+ {task:'Output the data type of “100”, then convert it with Number( ) and output the data type again. Use two lines.',start:'',exp:"string\nnumber",re:/typeof\s+"100"[\s\S]*typeof\s+Number\(\s*"100"\s*\)/,miss:'write typeof "100" and typeof Number("100").',hint:'console.log(typeof "100");\nconsole.log(typeof Number("100"));'},
+ {task:'On two lines, compare 5 and “5” with the strict equality operator, then with the equality operator.',start:'',exp:"false\ntrue",re:/5\s*===\s*"5"[\s\S]*5\s*==\s*"5"/,miss:'write 5 === "5" first and 5 == "5" second.',hint:'console.log(5 === "5");\nconsole.log(5 == "5");'},
+ {task:'Convert “10” and “5” to numerical values, add them, and output the result. On the next line, output “10” + “5” (the two strings) to see the difference.',start:'',exp:"15\n105",re:/Number\(\s*"10"\s*\)\s*\+\s*Number\(\s*"5"\s*\)/,miss:'use Number("10") + Number("5") on the first line.',hint:'console.log(Number("10") + Number("5"));\nconsole.log("10" + "5");'},
+ {task:'Add the values 31, 30, 28, 27 to the end of the array and output its length.',start:'let tempList = [36, 36, 26, 27, 28, 33, 36, 30, 28, 29];\nconsole.log(tempList.length);',exp:"14",re:/29\s*,\s*31\s*,\s*30\s*,\s*28\s*,\s*27/,miss:"add , 31, 30, 28, 27 inside the brackets.",hint:'let tempList = [36, 36, 26, 27, 28, 33, 36, 30, 28, 29, 31, 30, 28, 27];\nconsole.log(tempList.length);'},
+ {task:'Output the last value of the array without counting by hand. Use the length of the array.',start:'let list = [4, 8, 15, 16, 23, 42];\n',exp:"42",re:/list\[\s*list\.length\s*-\s*1\s*\]/,miss:"use list[list.length - 1].",hint:'let list = [4, 8, 15, 16, 23, 42];\nconsole.log(list[list.length - 1]);'},
+ {task:'Use a for statement with the length of the array to add up all the values, then output the average.',start:'let nums = [10, 20, 30, 40];\n',exp:"25",re:/for\s*\([\s\S]*nums\.length[\s\S]*\)[\s\S]*nums\[\s*i\s*\]/,miss:"loop while i < nums.length and add nums[i].",hint:'let nums = [10, 20, 30, 40];\nlet total = 0;\nfor (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total / nums.length);'}
+];
+const ex16 = [
+ {task:'Assign the values 36, 36, 26, 27, 28, 33, 36 to an array named tempList. Output all the values of tempList to the console.',start:'',exp:"[36, 36, 26, 27, 28, 33, 36]",re:/let\s+tempList\s*=\s*\[/,miss:"declare let tempList = [ ... ];",hint:'let tempList = [36, 36, 26, 27, 28, 33, 36];\nconsole.log(tempList);'},
+ {task:'Output the temperature on day 3 (the value 26). Remember that the index starts at 0.',start:'let tempList = [36, 36, 26, 27, 28, 33, 36];\n',exp:"26",re:/tempList\[\s*2\s*\]/,miss:"use tempList[2].",hint:'let tempList = [36, 36, 26, 27, 28, 33, 36];\nconsole.log(tempList[2]);'},
+ {task:'Take out the value 33 (the temperature on day 6) and output it.',start:'let tempList = [36, 36, 26, 27, 28, 33, 36];\n',exp:"33",re:/tempList\[\s*5\s*\]/,miss:"use tempList[5].",hint:'let tempList = [36, 36, 26, 27, 28, 33, 36];\nconsole.log(tempList[5]);'},
+ {task:'Assign 5, 2, 4, 1, 3, 3 to the array runLogs. Use a for statement to add all the values into total, then output total.',start:'',exp:"18",re:/let\s+runLogs\s*=\s*\[[\s\S]*for\s*\([\s\S]*runLogs\[\s*i\s*\]/,miss:"declare runLogs and add runLogs[i] inside a for loop.",hint:'let runLogs = [5, 2, 4, 1, 3, 3];\nlet total = 0;\nfor (let i = 0; i < 6; i++) {\n  total = total + runLogs[i];\n}\nconsole.log(total);'},
+ {task:'Calculate the average distance: output total divided by 6.',start:'let runLogs = [5, 2, 4, 1, 3, 3];\nlet total = 0;\nfor (let i = 0; i < 6; i++) {\n  total = total + runLogs[i];\n}\n',exp:"3",re:/total\s*\/\s*6/,miss:"output total / 6.",hint:'let runLogs = [5, 2, 4, 1, 3, 3];\nlet total = 0;\nfor (let i = 0; i < 6; i++) {\n  total = total + runLogs[i];\n}\nconsole.log(total / 6);'},
+ {task:'Steps taken over 6 days: 16000, 12000, 14605, 9920, 13805, 14500. Store them in an array named steps, add them up with a for statement, and output the average.',start:'',exp:"13471.666666666666",re:/let\s+steps\s*=\s*\[[\s\S]*total\s*\/\s*6/,miss:"use the array steps and output total / 6.",hint:'let steps = [16000, 12000, 14605, 9920, 13805, 14500];\nlet total = 0;\nfor (let i = 0; i < 6; i++) {\n  total = total + steps[i];\n}\nconsole.log(total / 6);'},
+ {task:'Output the length of the array tempList.',start:'let tempList = [36, 36, 26, 27, 28, 33, 36, 30, 28, 29];\n',exp:"10",re:/tempList\.length/,miss:"use tempList.length.",hint:'let tempList = [36, 36, 26, 27, 28, 33, 36, 30, 28, 29];\nconsole.log(tempList.length);'},
+ {task:'Add the values 30, 28, 29 to the end of the array, then output its length.',start:'let tempList = [36, 36, 26, 27, 28, 33, 36];\nconsole.log(tempList.length);',exp:"10",re:/36\s*,\s*30\s*,\s*28\s*,\s*29/,miss:"add , 30, 28, 29 inside the brackets.",hint:'let tempList = [36, 36, 26, 27, 28, 33, 36, 30, 28, 29];\nconsole.log(tempList.length);'},
+ {task:'Create numList1 with the values 10000, 20000, 30000, 40000, 50000 and output its length.',start:'',exp:"5",re:/numList1\.length/,miss:"use numList1.length.",hint:'let numList1 = [10000, 20000, 30000, 40000, 50000];\nconsole.log(numList1.length);'}
+];
+const ex15 = [
+ {task:'Declare the variable fee and assign the characters “1000 codycoins” to it. If fee is equal to “1000 codycoins”, output “50 codycoins off”.',start:'',exp:"50 codycoins off",re:/let\s+fee\s*=\s*"1000 codycoins"/,miss:'assign the characters in quotes: let fee = "1000 codycoins";',hint:'let fee = "1000 codycoins";\nif (fee === "1000 codycoins") {\n  console.log("50 codycoins off");\n}'},
+ {task:'Use typeof to output the data type of 100.',start:'',exp:"number",re:/typeof\s+100/,miss:"write typeof 100.",hint:'console.log(typeof 100);'},
+ {task:'Use typeof to output the data type of “Hello”.',start:'',exp:"string",re:/typeof\s+"Hello"/,miss:'write typeof "Hello".',hint:'console.log(typeof "Hello");'},
+ {task:'On two lines, output the data type of 500 and then the data type of “500 codycoins”.',start:'',exp:"number\nstring",re:/typeof\s+500[\s\S]*typeof\s+"500 codycoins"/,miss:'write typeof 500 and typeof "500 codycoins".',hint:'console.log(typeof 500);\nconsole.log(typeof "500 codycoins");'},
+ {task:'The computer determines the data type of “100” and outputs it. What do you get?',start:'',exp:"string",re:/typeof\s+"100"/,miss:'write typeof "100".',hint:'console.log(typeof "100");'},
+ {task:'Output the result of comparing 1 and “1” with the equality operator (two equal signs).',start:'',exp:"true",re:/1\s*==\s*"1"/,miss:'write 1 == "1" with two equal signs.',hint:'console.log(1 == "1");'},
+ {task:'Output the result of comparing 1 and “1” with the strict equality operator (three equal signs).',start:'',exp:"false",re:/1\s*===\s*"1"/,miss:'write 1 === "1" with three equal signs.',hint:'console.log(1 === "1");'},
+ {task:'Change “10” to a numerical value and 500 to a string, and output both on two lines.',start:'',exp:"10\n500",re:/Number\(\s*"10"\s*\)[\s\S]*String\(\s*500\s*\)/,miss:'use Number("10") and String(500).',hint:'console.log(Number("10"));\nconsole.log(String(500));'},
+ {task:'Try to change “Hello” into a numerical value and output the result. What does the computer say?',start:'',exp:"NaN",re:/Number\(\s*"Hello"\s*\)/,miss:'use Number("Hello").',hint:'console.log(Number("Hello"));'},
+ {task:'Output the data type you get after converting “100” with Number( ).',start:'',exp:"number",re:/typeof\s+Number\(\s*"100"\s*\)/,miss:'write typeof Number("100").',hint:'console.log(typeof Number("100"));'}
+];
+const ex14 = [
+ {task:'Create a function named average with the arguments a and b. It returns (a + b) / 2. Pass 10 and 20 and output the result.',start:'',exp:"15",re:/function\s+average\s*\(\s*a\s*,\s*b\s*\)[\s\S]*return/,miss:"write function average(a, b) with a return.",hint:'function average(a, b) {\n  let result = (a + b) / 2;\n  return result;\n}\nconsole.log(average(10, 20));'},
+ {task:'Create a function named area with the arguments width and height. It returns width * height. Pass 4 and 5 and output the result.',start:'',exp:"20",re:/function\s+area\s*\(\s*width\s*,\s*height\s*\)[\s\S]*return/,miss:"write function area(width, height) with a return.",hint:'function area(width, height) {\n  let result = width * height;\n  return result;\n}\nconsole.log(area(4, 5));'},
+ {task:'Output the larger of Math.floor(7.8) and Math.round(2.6). Combine the functions in one line.',start:'',exp:"7",re:/Math\.max\([\s\S]*Math\.floor\(\s*7\.8\s*\)[\s\S]*Math\.round\(\s*2\.6\s*\)/,miss:"use Math.max( Math.floor(7.8), Math.round(2.6) ).",hint:'console.log(Math.max(Math.floor(7.8), Math.round(2.6)));'},
+ {task:'Raffle: output a random whole number from 0 to 9.',start:'',exp:"a random whole number from 0 to 9",ok:v=>/^\d$/.test(v),re:/Math\.floor\(\s*Math\.random\(\)\s*\*\s*10\s*\)/,miss:"write Math.floor(Math.random() * 10).",hint:'console.log(Math.floor(Math.random() * 10));'}
+];
+const ex13 = [
+ {task:'Output the smaller of 5 and 50 using a function.',start:'',exp:"5",re:/Math\.min\(\s*5\s*,\s*50\s*\)/,miss:"use Math.min(5, 50).",hint:'console.log(Math.min(5, 50));'},
+ {task:'Create a function named sum with the arguments num1 and num2. Assign num1 + num2 to result and return result. Pass 10 and 20 and output the result.',start:'',exp:"30",re:/function\s+sum\s*\(\s*num1\s*,\s*num2\s*\)[\s\S]*return\s+result/,miss:"write function sum(num1, num2) with return result.",hint:'function sum(num1, num2) {\n  let result = num1 + num2;\n  return result;\n}\nconsole.log(sum(10, 20));'},
+ {task:'Pass 5.5 to Math.floor and output the result.',start:'',exp:"5",re:/Math\.floor\(\s*5\.5\s*\)/,miss:"use Math.floor(5.5).",hint:'console.log(Math.floor(5.5));'},
+ {task:'Output Math.round(10.5) on one line and Math.floor(10.5) on the next line, to compare them.',start:'',exp:"11\n10",re:/Math\.round\(\s*10\.5\s*\)[\s\S]*Math\.floor\(\s*10\.5\s*\)/,miss:"write Math.round(10.5) first and Math.floor(10.5) second.",hint:'console.log(Math.round(10.5));\nconsole.log(Math.floor(10.5));'},
+ {task:'Pass 7.8 to the function Math.floor and output the result.',start:'',exp:"7",re:/Math\.floor\(\s*7\.8\s*\)/,miss:"use Math.floor(7.8).",hint:'console.log(Math.floor(7.8));'},
+ {task:'Call the function Math.random and output the result. (It should be a decimal from 0 up to less than 1.)',start:'',exp:"a random decimal, 0 or more and less than 1",ok:v=>v!==""&&Number(v)>=0&&Number(v)<1,re:/Math\.random\(\)/,miss:"call Math.random().",hint:'console.log(Math.random());'},
+ {task:'Multiply the output of Math.random() by 10 and output it. (A decimal from 0 up to less than 10.)',start:'',exp:"a random decimal, 0 or more and less than 10",ok:v=>v!==""&&Number(v)>=0&&Number(v)<10,re:/Math\.random\(\)\s*\*\s*10/,miss:"write Math.random() * 10.",hint:'console.log(Math.random() * 10);'},
+ {task:'Round the output of Math.random() * 10 down with Math.floor so that a whole number from 0 to 9 is output.',start:'',exp:"a random whole number from 0 to 9",ok:v=>/^\d$/.test(v),re:/Math\.floor\(\s*Math\.random\(\)\s*\*\s*10\s*\)/,miss:"write Math.floor(Math.random() * 10).",hint:'console.log(Math.floor(Math.random() * 10));'},
+ {task:'Fortune telling: if Math.random() is 0.5 or greater output “Lucky today”, otherwise output “Unlucky today”.',start:'',exp:"Lucky today or Unlucky today",ok:v=>v==="Lucky today"||v==="Unlucky today",re:/Math\.random\(\)\s*>=\s*0\.5/,miss:"use if (Math.random() >= 0.5).",hint:'if (Math.random() >= 0.5) {\n  console.log("Lucky today");\n} else {\n  console.log("Unlucky today");\n}'},
+ {task:'Extra: make a dice. Output a random whole number from 1 to 6.',start:'',exp:"a random whole number from 1 to 6",ok:v=>/^[1-6]$/.test(v),re:/Math\.floor\(\s*Math\.random\(\)\s*\*\s*6\s*\)\s*\+\s*1/,miss:"write Math.floor(Math.random() * 6) + 1.",hint:'console.log(Math.floor(Math.random() * 6) + 1);'}
+];
+const ex12 = [
+ {task:'Round 10.6 using Math.round and output the result to the console.',start:'',exp:"11",re:/Math\.round\(\s*10\.6\s*\)/,miss:"use Math.round(10.6).",hint:'console.log(Math.round(10.6));'},
+ {task:'Round 9.7 using the function Math.round and output the result to the console.',start:'',exp:"10",re:/Math\.round\(\s*9\.7\s*\)/,miss:"use Math.round(9.7).",hint:'console.log(Math.round(9.7));'},
+ {task:'This program has an error caused by a small letter. Fix it so that 7.4 is rounded and 7 is output.',start:'console.log(math.round(7.4));',exp:"7",re:/Math\.round/,miss:"write Math with a capital M.",hint:'console.log(Math.round(7.4));'},
+ {task:'Use a function to output the largest value among 5, 10 and 50.',start:'',exp:"50",re:/Math\.max\(\s*5\s*,\s*10\s*,\s*50\s*\)/,miss:"use Math.max(5, 10, 50).",hint:'console.log(Math.max(5, 10, 50));'},
+ {task:'Use a function to output the smallest value among 5, 10 and 50.',start:'',exp:"5",re:/Math\.min\(\s*5\s*,\s*10\s*,\s*50\s*\)/,miss:"use Math.min(5, 10, 50).",hint:'console.log(Math.min(5, 10, 50));'},
+ {task:'Complete the function: declare result as total divided by 3 and return result. The program then calls split3 with 2700.',start:'function split3(total) {\n  \n}\nconsole.log(split3(2700));',exp:"900",re:/let\s+result\s*=\s*total\s*\/\s*3[\s\S]*return\s+result/,miss:"declare result = total / 3 and return result.",hint:'function split3(total) {\n  let result = total / 3;\n  return result;\n}\nconsole.log(split3(2700));'},
+ {task:'Create a function with the name split5 and the argument total. It should return total divided by 5. Pass 12500 to it and output the result.',start:'',exp:"2500",re:/function\s+split5\s*\(\s*total\s*\)[\s\S]*return/,miss:"create function split5(total) with a return.",hint:'function split5(total) {\n  let result = total / 5;\n  return result;\n}\nconsole.log(split5(12500));'}
+];
+const ex11 = [
+ {task:'(1) Declare age and assign 15. (2) Declare numberOfPeople and assign 7. (3) If age is less than or equal to 18 AND numberOfPeople is 5 or more, output “Student group discount”. Use line breaks and indentation.',start:'',exp:"Student group discount",re:/age\s*<=\s*18\s*&&\s*numberOfPeople\s*>=\s*5/,miss:"use age <= 18 && numberOfPeople >= 5.",hint:'let age = 15;\nlet numberOfPeople = 7;\nif (age <= 18 && numberOfPeople >= 5) {\n  console.log("Student group discount");\n}'},
+ {task:'Declare age and assign 15. If age is 15 or under OR 70 or over, output “Discounts available”.',start:'',exp:"Discounts available",re:/age\s*<=\s*15\s*\|\|\s*age\s*>=\s*70/,miss:"use age <= 15 || age >= 70.",hint:'let age = 15;\nif (age <= 15 || age >= 70) {\n  console.log("Discounts available");\n}'},
+ {task:'Output “Good morning” 10 times. The entire program should be 3 lines. Use the variable name i and the increment operator.',start:'',exp:Array(10).fill("Good morning").join("\n"),re:/let\s+i\s*=\s*0[\s\S]*i\+\+/,miss:"use let i = 0 and i++.",hint:'for (let i = 0; i < 10; i++) {\n  console.log("Good morning");\n}'},
+ {task:'Output “Go for it” five times. The entire program should be three lines. Use the variable name i and the increment operator.',start:'',exp:Array(5).fill("Go for it").join("\n"),re:/i\s*<\s*5[\s\S]*i\+\+|let\s+i\s*=\s*0[\s\S]*i\+\+/,miss:"use i < 5 and i++.",hint:'for (let i = 0; i < 5; i++) {\n  console.log("Go for it");\n}'}
+];
+const ex10 = [
+ {task:'Line breaks: rewrite the if statement so there is a line break after { and before }, with the processing indented on its own line.',start:'let numberOfPeople = 2;\nlet fee = 3500;\nif (numberOfPeople >= 2 && fee >= 3000) { console.log("Free mug"); }',exp:"Free mug",re:/\{[ \t]*\n[ \t]+console\.log\("Free mug"\);[ \t]*\n[ \t]*\}/,miss:"break the line after { and before }, and indent the middle line.",hint:'let numberOfPeople = 2;\nlet fee = 3500;\nif (numberOfPeople >= 2 && fee >= 3000) {\n  console.log("Free mug");\n}'},
+ {task:'Output “silk” 10 times with a for statement. Use the variable name count and count = count + 1.',start:'',exp:Array(10).fill("silk").join("\n"),re:/for\s*\(\s*let\s+count\s*=\s*0\s*;\s*count\s*<\s*10\s*;\s*count\s*=\s*count\s*\+\s*1\s*\)/,miss:"write for (let count = 0; count < 10; count = count + 1).",hint:'for (let count = 0; count < 10; count = count + 1) {\n  console.log("silk");\n}'},
+ {task:'Output “deer” 3 times. The variable name should be count.',start:'',exp:"deer\ndeer\ndeer",re:/count\s*<\s*3/,miss:"use count < 3.",hint:'for (let count = 0; count < 3; count = count + 1) {\n  console.log("deer");\n}'},
+ {task:'Output “campus” 10 times. Use the increment operator count++.',start:'',exp:Array(10).fill("campus").join("\n"),re:/count\+\+/,miss:"use count++ for the update.",hint:'for (let count = 0; count < 10; count++) {\n  console.log("campus");\n}'},
+ {task:'Output “genius” 10 times. Use the variable name i and i++.',start:'',exp:Array(10).fill("genius").join("\n"),re:/let\s+i\s*=\s*0[\s\S]*i\+\+/,miss:"use let i = 0 and i++.",hint:'for (let i = 0; i < 10; i++) {\n  console.log("genius");\n}'},
+ {task:'Output “Red lorry, yellow lorry” 3 times using i and i++.',start:'',exp:Array(3).fill("Red lorry, yellow lorry").join("\n"),re:/i\s*<\s*3/,miss:"use i < 3.",hint:'for (let i = 0; i < 3; i++) {\n  console.log("Red lorry, yellow lorry");\n}'},
+ {task:'Change only the starting value so that “Red lorry, yellow lorry” is output just 2 times.',start:'for (let i = 0; i < 3; i++) {\n  console.log("Red lorry, yellow lorry");\n}',exp:"Red lorry, yellow lorry\nRed lorry, yellow lorry",re:/let\s+i\s*=\s*1/,miss:"start with let i = 1.",hint:'for (let i = 1; i < 3; i++) {\n  console.log("Red lorry, yellow lorry");\n}'}
+];
+const ex7 = [
+ {task:'Add the third prize: if num is 3, output “10 bags of potato chips”. Use else if.',start:'let num = 3;\nif (num === 1) { console.log("New bicycle"); }\nelse if (num === 2) { console.log("Pair of tickets to the aquarium"); }\n',exp:"10 bags of potato chips",re:/else\s+if\s*\(\s*num\s*===\s*3/,miss:"add else if (num === 3).",hint:'let num = 3;\nif (num === 1) { console.log("New bicycle"); }\nelse if (num === 2) { console.log("Pair of tickets to the aquarium"); }\nelse if (num === 3) { console.log("10 bags of potato chips"); }'},
+ {task:'Write the whole raffle program for num = 58: prizes for 1, 2, 3 and 4 (New bicycle, Pair of tickets to the aquarium, 10 bags of potato chips, Illustrated book of sea creatures) and “Stickers” for everything else.',start:'',exp:"Stickers",re:/else\s+if[\s\S]*else\s*\{/,miss:"use if, several else if and a final else.",hint:'let num = 58;\nif (num === 1) { console.log("New bicycle"); }\nelse if (num === 2) { console.log("Pair of tickets to the aquarium"); }\nelse if (num === 3) { console.log("10 bags of potato chips"); }\nelse if (num === 4) { console.log("Illustrated book of sea creatures"); }\nelse { console.log("Stickers"); }'},
+ {task:'Declare people as 3. If people is 3 or more output “20% off”, else if people is 2 or more output “10% off”, otherwise output “retail price”.',start:'',exp:"20% off",re:/people\s*>=\s*3/,miss:"check people >= 3 first.",hint:'let people = 3;\nif (people >= 3) { console.log("20% off"); }\nelse if (people >= 2) { console.log("10% off"); }\nelse { console.log("retail price"); }'},
+ {task:'Same program, but people is 2. What is output? Write the program and run it.',start:'',exp:"10% off",re:/else\s+if\s*\(\s*people\s*>=\s*2/,miss:"use else if (people >= 2).",hint:'let people = 2;\nif (people >= 3) { console.log("20% off"); }\nelse if (people >= 2) { console.log("10% off"); }\nelse { console.log("retail price"); }'},
+ {task:'Declare egg as 2. If egg is 0 output “I have to go buy more eggs”. Else if egg is 3 or less output “I’m almost out of eggs”. Otherwise output “I still have eggs”.',start:'',exp:"I'm almost out of eggs",re:/egg\s*<=\s*3/,miss:"use else if (egg <= 3).",hint:'let egg = 2;\nif (egg === 0) { console.log("I have to go buy more eggs"); }\nelse if (egg <= 3) { console.log("I\'m almost out of eggs"); }\nelse { console.log("I still have eggs"); }'},
+ {task:'The conditions are in the wrong order, so the output is wrong. Reorder them so that “less than or equal to 3” is output.',start:'let egg = 2;\nif (egg <= 10) { console.log("less than or equal to 10"); }\nelse if (egg <= 5) { console.log("less than or equal to 5"); }\nelse if (egg <= 3) { console.log("less than or equal to 3"); }',exp:"less than or equal to 3",re:/if\s*\(\s*egg\s*<=\s*3\s*\)[\s\S]*else\s+if\s*\(\s*egg\s*<=\s*5/,miss:"put egg <= 3 first, then 5, then 10.",hint:'let egg = 2;\nif (egg <= 3) { console.log("less than or equal to 3"); }\nelse if (egg <= 5) { console.log("less than or equal to 5"); }\nelse if (egg <= 10) { console.log("less than or equal to 10"); }'}
+];
+const ex6 = [
+ {task:'Assign 60 to science. If science is 100, output “Increased allowance!”, otherwise output “Weeding the garden”.',start:'',exp:"Weeding the garden",re:/else/,miss:"add an else block.",hint:'let science = 60;\nif (science === 100) { console.log("Increased allowance!"); }\nelse { console.log("Weeding the garden"); }'},
+ {task:'Declare egg and assign 10. If egg is 0, output “Let’s go buy some.”, otherwise output “I still have some.”',start:'',exp:"I still have some.",re:/egg\s*===\s*0/,miss:"use if (egg === 0).",hint:'let egg = 10;\nif (egg === 0) { console.log("Let\'s go buy some."); }\nelse { console.log("I still have some."); }'},
+ {task:'Declare num and assign 777. If num is 777, output “lucky”, otherwise output “better luck next time”.',start:'',exp:"lucky",re:/num\s*===\s*777/,miss:"use if (num === 777).",hint:'let num = 777;\nif (num === 777) { console.log("lucky"); }\nelse { console.log("better luck next time"); }'},
+ {task:'Declare math as 30. If math is less than or equal to 50, output “Add homework”, otherwise output “No homework”.',start:'',exp:"Add homework",re:/math\s*<=\s*50/,miss:"use math <= 50.",hint:'let math = 30;\nif (math <= 50) { console.log("Add homework"); }\nelse { console.log("No homework"); }'},
+ {task:'Declare height as 120. If height is greater than 130, output “Can ride”, otherwise output “Cannot ride”.',start:'',exp:"Cannot ride",re:/height\s*>\s*130/,miss:"use height > 130.",hint:'let height = 120;\nif (height > 130) { console.log("Can ride"); }\nelse { console.log("Cannot ride"); }'},
+ {task:'Declare height as 91. If height is less than 80, output “Cannot ride”, otherwise output “Can ride”.',start:'',exp:"Can ride",re:/height\s*<\s*80/,miss:"use height < 80.",hint:'let height = 91;\nif (height < 80) { console.log("Cannot ride"); }\nelse { console.log("Can ride"); }'},
+ {task:'Declare age as 15. If age is less than or equal to 16, output “No entry”, otherwise output “Entry allowed”.',start:'',exp:"No entry",re:/age\s*<=\s*16/,miss:"use age <= 16.",hint:'let age = 15;\nif (age <= 16) { console.log("No entry"); }\nelse { console.log("Entry allowed"); }'},
+ {task:'Declare age as 15. If age is greater than or equal to 60, output “Cannot jump”, otherwise output “Can jump”.',start:'',exp:"Can jump",re:/age\s*>=\s*60/,miss:"use age >= 60.",hint:'let age = 15;\nif (age >= 60) { console.log("Cannot jump"); }\nelse { console.log("Can jump"); }'}
+];
+const ex5 = [
+ {task:'Declare the variable apple and assign 0 to it on ONE line. Then assign 10 to apple and output the value of apple.',start:'',exp:"10",re:/let\s+apple\s*=\s*0/,miss:"declare and assign on one line: let apple = 0;",hint:'let apple = 0;\napple = 10;\nconsole.log(apple);'},
+ {task:'Declare the variable science and assign 100 to it. If the value of science is 100, output “Increased allowance!”',start:'',exp:"Increased allowance!",re:/if\s*\(\s*science\s*===\s*100\s*\)\s*\{/,miss:"write if (science === 100) { ... }",hint:'let science = 100;\nif (science === 100) { console.log("Increased allowance!"); }'},
+ {task:'Assign 80 to science and write the same if statement. Nothing should be output, because the condition is false.',start:'',exp:"",re:/if\s*\(\s*science\s*===\s*100\s*\)/,miss:"use if (science === 100).",hint:'let science = 80;\nif (science === 100) { console.log("Increased allowance!"); }'},
+ {task:'Declare the variable math and assign 100 to it. If math is equal to 100, output “Get a reward!”',start:'',exp:"Get a reward!",re:/if\s*\(\s*math\s*===\s*100\s*\)/,miss:"use if (math === 100).",hint:'let math = 100;\nif (math === 100) { console.log("Get a reward!"); }'},
+ {task:'Declare science as 100. Output the result of comparing science and 100 (true or false) to the console.',start:'',exp:"true",re:/console\.log\(\s*science\s*===\s*100\s*\)/,miss:"output the comparison: console.log(science === 100);",hint:'let science = 100;\nconsole.log(science === 100);'},
+ {task:'Declare science as 80. Output the result of comparing science and 100 to the console.',start:'',exp:"false",re:/console\.log\(\s*science\s*===\s*100\s*\)/,miss:"output the comparison: console.log(science === 100);",hint:'let science = 80;\nconsole.log(science === 100);'}
+];
+const ex4 = [
+ {task:'Declare the variable fish, assign 0, then assign fish + 8, then assign fish + 12. Output the value of fish to the console.',start:'',exp:"20",re:/let\s+fish/,miss:"declare it with let fish;",hint:'let fish;\nfish = 0;\nfish = fish + 8;\nfish = fish + 12;\nconsole.log(fish);'},
+ {task:'(1) Declare the variable apple. (2) Assign 0. (3) Assign the value of apple plus 5. (4) Assign the value of apple plus 8. (5) Output apple.',start:'',exp:"13",re:/let\s+apple/,miss:"declare it with let apple;",hint:'let apple;\napple = 0;\napple = apple + 5;\napple = apple + 8;\nconsole.log(apple);'},
+ {task:'(1) Declare the variable allowance. (2) Assign 700. (3) Assign the value of allowance plus 1500. (4) Output allowance.',start:'',exp:"2200",re:/allowance\s*=\s*allowance\s*\+\s*1500/,miss:"use allowance = allowance + 1500;",hint:'let allowance;\nallowance = 700;\nallowance = allowance + 1500;\nconsole.log(allowance);'}
+];
+const ex3 = [
+ {task:'Have the computer calculate 432 + 345 and output the result.',start:'',exp:"777",re:/432\s*\+\s*345/,miss:"calculate 432 + 345 inside console.log.",hint:'console.log(432 + 345);'},
+ {task:'Have the computer calculate 100 - 50 and output the result.',start:'',exp:"50",re:/100\s*-\s*50/,miss:"calculate 100 - 50.",hint:'console.log(100 - 50);'},
+ {task:'Have the computer calculate 5 × 6 and output the result. (Remember the symbol!)',start:'',exp:"30",re:/5\s*\*\s*6/,miss:"use * for multiplication.",hint:'console.log(5 * 6);'},
+ {task:'Have the computer calculate 10 ÷ 5 and output the result.',start:'',exp:"2",re:/10\s*\/\s*5/,miss:"use / for division.",hint:'console.log(10 / 5);'},
+ {task:'Calculate 10000000000 × 10000000000 and output the result. (Copy the number: 10000000000)',start:'',exp:"100000000000000000000",re:/\*/,miss:"use * to multiply.",hint:'console.log(10000000000 * 10000000000);'},
+ {task:'Output “Set of 2 coffees 500 codycoins”. One coffee costs 250, so let the computer calculate 250 × 2.',start:'',exp:"Set of 2 coffees 500 codycoins",re:/\(\s*250\s*\*\s*2\s*\)/,miss:"put the formula (250 * 2) in brackets.",hint:'console.log("Set of 2 coffees " + (250 * 2) + " codycoins");'},
+ {task:'Complete the second line the same way, for three cups of coffee.',start:'console.log("Set of 2 coffees " + (250 * 2) + " codycoins");\n',exp:"Set of 2 coffees 500 codycoins\nSet of 3 coffees 750 codycoins",re:/\(\s*250\s*\*\s*3\s*\)/,miss:"use the formula (250 * 3).",hint:'console.log("Set of 2 coffees " + (250 * 2) + " codycoins");\nconsole.log("Set of 3 coffees " + (250 * 3) + " codycoins");'},
+ {task:'Without looking: output “Two muffins 640 codycoins”. One muffin costs 320, so calculate 320 × 2 with the computer.',start:'',exp:"Two muffins 640 codycoins",re:/\(\s*320\s*\*\s*2\s*\)/,miss:"put the formula (320 * 2) in brackets.",hint:'console.log("Two muffins " + (320 * 2) + " codycoins");'}
+];
+const ex0 = [
+ {task:'Output “Hello, world!” to the console.',start:'',exp:"Hello, world!",re:/console\.log/,miss:"use console.log.",hint:'console.log("Hello, world!");'},
+ {task:'Write a comment that says “My first program”, then output “Hi” to the console.',start:'',exp:"Hi",re:/\/\/|\/\*/,miss:"add a comment with //.",hint:'// My first program\nconsole.log("Hi");'},
+ {task:'Two lines are given. Comment out the first line so that only “Second” is output.',start:'console.log("First");\nconsole.log("Second");',exp:"Second",re:/\/\/\s*console\.log\("First"\)/,miss:"put // in front of the first line.",hint:'// console.log("First");\nconsole.log("Second");'},
+ {task:'This program has an error. Find it and fix it so that “See you tomorrow” is output.',start:'console.log("See you tomorrow);',exp:"See you tomorrow",re:/"See you tomorrow"/,miss:"close the double quotation marks.",hint:'console.log("See you tomorrow");'},
+ {task:'Output “Good luck” to the console. Do not forget the semicolon ; at the end of the line.',start:'',exp:"Good luck",re:/;\s*$/,miss:"end the line with a semicolon ;",hint:'console.log("Good luck");'},
+ {task:'Make the first line a comment (“Greetings for the day”) so that only lines 2 to 4 are output.',start:'Greetings for the day\nconsole.log("Good morning");\nconsole.log("Hello");\nconsole.log("Good evening");',exp:"Good morning\nHello\nGood evening",re:/\/\/\s*Greetings for the day/,miss:"put // in front of the first line.",hint:'//Greetings for the day\nconsole.log("Good morning");\nconsole.log("Hello");\nconsole.log("Good evening");'},
+ {task:'Comment out the second line so that only “Eggs” and “Milk” are output.',start:'console.log("Eggs");\nconsole.log("Apple");\nconsole.log("Milk");',exp:"Eggs\nMilk",re:/\/\/\s*console\.log\("Apple"\)/,miss:"put // in front of the Apple line.",hint:'console.log("Eggs");\n//console.log("Apple");\nconsole.log("Milk");'},
+ {task:'Comment out the program that outputs “Fish” to the console.',start:'console.log("Lion");\nconsole.log("Fish");\nconsole.log("Elephant");\nconsole.log("Giraffe");',exp:"Lion\nElephant\nGiraffe",re:/\/\/\s*console\.log\("Fish"\)/,miss:"put // in front of the Fish line.",hint:'console.log("Lion");\n//console.log("Fish");\nconsole.log("Elephant");\nconsole.log("Giraffe");'}
+];
+const ex2 = [
+ {task:'(1) Declare the variable science and assign 100 to it (write it on a single line). (2) If the value of science is 100, output “The reward is a cake”.',start:'',exp:"The reward is a cake",re:/if\s*\(/,miss:"use an if statement.",hint:'let science = 100;\nif (science === 100) { console.log("The reward is a cake"); }'},
+ {task:'Output “No reward” when the conditional expression does not apply. Add an else to the program.',start:'let science = 80;\nif (science === 100) { console.log("The reward is a cake"); }\n',exp:"No reward",re:/else/,miss:"use else.",hint:'let science = 80;\nif (science === 100) { console.log("The reward is a cake"); }\nelse { console.log("No reward"); }'},
+ {task:'Declare test as 10. If test is less than or equal to 50, output “Homework”. Otherwise output “No homework”.',start:'',exp:"Homework",re:/else/,miss:"use if and else.",hint:'let test = 10;\nif (test <= 50) { console.log("Homework"); }\nelse { console.log("No homework"); }'},
+ {task:'Declare test as 77. (1) If test is 100, output “Perfect score”. (2) Otherwise, if test is 75 or more, output “Pass”. (3) If neither applies, output “Make-up exam”.',start:'',exp:"Pass",re:/else\s+if/,miss:"use else if for the second condition.",hint:'let test = 77;\nif (test === 100) { console.log("Perfect score"); }\nelse if (test >= 75) { console.log("Pass"); }\nelse { console.log("Make-up exam"); }'}
+];
+[[ex17, "ex17"], [ex16, "ex16"], [ex15, "ex15"], [ex14, "ex14"], [ex13, "ex13"], [ex12, "ex12"], [ex11, "ex11"], [ex10, "ex10"], [ex9, "ex9"], [ex7, "ex7"], [ex6, "ex6"], [ex5, "ex5"], [ex4, "ex4"], [ex0, "ex0"], [ex, "ex"], [ex3, "ex3"], [ex2, "ex2"]].forEach(([list, mt]) => list.forEach((e, i) => {
+  const d = document.createElement("div"); d.className = "try";
+  d.innerHTML = `<b>Task ${i + 1}</b><p style="white-space:pre-wrap;margin:4px 0">${e.task}</p><p class="hint">Expected output: <code></code></p><textarea class="code" spellcheck="false"></textarea><button class="btn">Run code</button><button class="btn alt">Show hint</button><button class="btn alt">Reset</button><div class="console"></div><p class="st"></p>`;
+  d.querySelector("code").textContent = e.exp;
+  const [ta, run, hint, reset, con, st] = [d.querySelector("textarea"), ...d.querySelectorAll("button"), d.querySelector(".console"), d.querySelector(".st")];
+  ta.value = e.start;
+  ta.onkeydown = k => { if (k.key === "Tab") { k.preventDefault(); ta.setRangeText("  ", ta.selectionStart, ta.selectionEnd, "end"); } };
+  run.onclick = () => {
+    const out = []; let err = "";
+    try { new Function("console", "let __g=0;\n" + ta.value.replace(/(\b(?:for|while)\s*\([^)]*\)\s*\{)/g, '$1if(++__g>50000)throw new Error("Too many repetitions. Check your loop condition.");'))({ log: (...a) => out.push(a.map(x => Array.isArray(x) ? "[" + x.join(", ") + "]" : x).join(" ")) }); } catch (x) { err = x.message; }
+    con.textContent = err ? "Error: " + err : out.join("\n");
+    const okOut = !err && (e.ok ? e.ok(out.join("\n").trim()) : out.join("\n").trim() === e.exp);
+    st.className = "st " + (okOut && e.re.test(ta.value) ? "ok" : "no");
+    st.textContent = okOut ? (e.re.test(ta.value) ? "✅ Well done! Your output matches." : "The output is right, but " + e.miss)
+      : err ? "❌ Check your code: look for missing quotes, brackets or ;" : "❌ The output does not match the expected output yet.";
+  };
+  hint.onclick = () => { st.className = "st"; st.textContent = "Hint:\n" + e.hint; st.style.whiteSpace = "pre-wrap"; };
+  reset.onclick = () => { ta.value = e.start; con.textContent = ""; st.textContent = ""; };
+  $(mt).append(d);
+}));
+
+/* ---------- Chapter 2 widgets ---------- */
+$("calc").onclick = () => {
+  const a = Number($("a").value), b = Number($("b").value), op = $("op").value;
+  const r = { "+": a + b, "-": a - b, "*": a * b, "/": b === 0 ? "Infinity (can't divide by 0!)" : a / b, "%": b === 0 ? "NaN" : a % b }[op];
+  $("calcCode").textContent = `console.log(${a} ${op} ${b});`;
+  $("calcOut").textContent = r;
+};
+$("join").onclick = () => { $("joinOut").textContent = $("s1").value + $("s2").value; };
+
+/* ---------- Chapter 3 widget ---------- */
+let x = 5;
+const code = ["let x = 5;"];
+$("varCode").textContent = code.join("\n");
+document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+  const v = b.dataset.v;
+  if (v === "reset") { x = 5; code.length = 1; $("varOut").textContent = ""; }
+  else {
+    if (v === "set10") { x = 10; code.push("x = 10;"); }
+    if (v === "add") { x = x + 1; code.push("x = x + 1;"); }
+    if (v === "dbl") { x = x * 2; code.push("x = x * 2;"); }
+    if (code.length > 6) code.splice(1, 1);
+    $("varOut").textContent = x;
+  }
+  $("xBox").textContent = x; $("varCode").textContent = code.join("\n");
+});
+
+/* ---------- Chapter 5 widget ---------- */
+$("scRun").onclick = () => { $("scOut").textContent = Number($("sc").value) >= 50 ? "You passed!" : ""; };
+
+/* ---------- Chapter 6 widget ---------- */
+$("nRun").onclick = () => {
+  const even = Number($("n").value) % 2 === 0;
+  $("nOut").textContent = even ? "Even" : "Odd";
+  $("pA").textContent = even ? "  ← this ran" : ""; $("pB").textContent = even ? "" : "  ← this ran";
+};
+$("eiRun").onclick = () => {
+  const v = Number($("ei").value), k = v === 100 ? 1 : v >= 75 ? 2 : 3;
+  $("eiOut").textContent = ["", "Perfect score", "Pass", "Make-up exam"][k];
+  [1, 2, 3].forEach(i => $("e" + i).textContent = i === k ? "  ← this ran" : "");
+};
+const coLines = ['console.log("Hello!");', 'console.log("I am learning JavaScript.");', 'console.log("Goodbye!");'], coOff = [false, false, false];
+const coDraw = () => { $("coCode").textContent = coLines.map((l, i) => (coOff[i] ? "// " : "") + l).join("\n"); };
+coLines.forEach((l, i) => {
+  const lb = document.createElement("label"); lb.style.marginRight = "14px";
+  const c = document.createElement("input"); c.type = "checkbox"; c.style.width = "auto";
+  c.onchange = () => { coOff[i] = c.checked; coDraw(); };
+  lb.append(c, ` Comment out line ${i + 1}`); $("co").append(lb);
+});
+coDraw();
+$("coRun").onclick = () => { $("coOut").textContent = coLines.map((l, i) => coOff[i] ? null : l.slice(13, -3)).filter(x => x !== null).join("  |  "); };
+/* ---------- Syntax colours for static code blocks ---------- */
+document.querySelectorAll("pre").forEach(pre => {
+  if (pre.id || pre.children.length) return;
+  const esc = pre.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  pre.innerHTML = esc.replace(/(\/\/.*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*")|\b(let|const|if|else|for|function|return|typeof|true|false)\b|\b(console)\b|\b(\d+(?:\.\d+)?)\b/g,
+    (m, c, s, k, f, n) => c ? `<span class="c">${m}</span>` : s ? `<span class="s">${m}</span>` : k ? `<span class="k">${m}</span>` : f ? `<span class="f">${m}</span>` : `<span class="n">${m}</span>`);
+});
+$("cfRun").onclick = () => {
+  const [name, price] = $("cfItem").value.split("|"), q = Math.max(1, Number($("cfQty").value) || 1);
+  $("cfCode").textContent = `console.log("${q} ${name} " + (${price} * ${q}) + " codycoins");`;
+  $("cfOut").textContent = `${q} ${name} ${price * q} codycoins`;
+};
+let ap = 0; const apLines = ["let apple;", "apple = 0;"];
+const apDraw = () => { $("apCode").textContent = apLines.join("\n") + "\nconsole.log(apple);"; $("apOut").textContent = ap; };
+document.querySelectorAll("[data-ap]").forEach(b => b.onclick = () => {
+  const n = Number(b.dataset.ap);
+  if (!n) { ap = 0; apLines.length = 2; }
+  else { ap += n; apLines.push(`apple = apple + ${n};`); if (apLines.length > 8) apLines.splice(2, 1); }
+  apDraw();
+});
+apDraw();
+$("tsRun").onclick = () => {
+  const v = Number($("ts").value), ok = v === 100;
+  $("tsV").textContent = v;
+  $("tsOut").textContent = String(ok) + (ok ? "\nIncreased allowance!" : "");
+};
+const pkRules = [["height", ">", 130, "Can ride", "Cannot ride"], ["height", "<", 80, "Cannot ride", "Can ride"], ["age", "<=", 16, "No entry", "Entry allowed"], ["age", ">=", 60, "Cannot jump", "Can jump"]];
+const pkDraw = (v, out) => {
+  const [n, op, lim, yes, no] = pkRules[$("pk").value];
+  $("pkL").textContent = n + " =";
+  $("pkCode").textContent = `let ${n} = ${v};\nif (${n} ${op} ${lim}) { console.log("${yes}"); }\nelse { console.log("${no}"); }`;
+  $("pkOut").textContent = out ? { ">": v > lim, "<": v < lim, "<=": v <= lim, ">=": v >= lim }[op] ? yes : no : "";
+};
+$("pk").onchange = () => pkDraw($("pkN").value, false);
+$("pkRun").onclick = () => pkDraw(Number($("pkN").value), true);
+pkDraw(130, false);
+$("rfRun").onclick = () => {
+  const n = Math.round(Number($("rf").value));
+  $("rfOut").textContent = ({ 1: "New bicycle", 2: "Pair of tickets to the aquarium", 3: "10 bags of potato chips", 4: "Illustrated book of sea creatures" })[n] || "Stickers";
+};
+const odDraw = run => {
+  const lim = $("odS").value === "big" ? [10, 5, 3] : [3, 5, 10], e = Number($("od").value);
+  $("odCode").textContent = `let egg = ${e};\n` + lim.map((l, i) => `${i ? "else " : ""}if (egg <= ${l}) { console.log("less than or equal to ${l}"); }`).join("\n");
+  const hit = lim.find(l => e <= l);
+  $("odOut").textContent = run ? (hit === undefined ? "(nothing is output)" : `less than or equal to ${hit}`) : "";
+};
+$("odS").onchange = () => odDraw(false); $("odRun").onclick = () => odDraw(true); odDraw(false);
+$("lgRun").onclick = () => {
+  const p = Number($("lgP").value), f = Number($("lgF").value), c1 = p >= 2, c2 = f >= 3000;
+  $("lgOut").textContent = `Condition 1 (numberOfPeople >= 2): ${c1}\nCondition 2 (fee >= 3000): ${c2}\nCondition 1 && Condition 2: ${c1 && c2}\nCondition 1 || Condition 2: ${c1 || c2}\n` + (c1 && c2 ? "Output: 20% off" : c1 || c2 ? "Output: 10% off" : "Output: (nothing)");
+};
+$("lpRun").onclick = () => {
+  const a = Math.round(Number($("lpS").value)), b = Math.round(Number($("lpL").value)), n = Math.max(0, b - a);
+  $("lpCode").textContent = `for (let i = ${a}; i < ${b}; i++) {\n  console.log("Red lorry, yellow lorry");\n}`;
+  const vals = Array.from({ length: Math.min(n, 12) }, (_, k) => a + k);
+  $("lpTrace").textContent = n ? `i takes the values ${vals.join(", ")}${n > 12 ? " …" : ""} and stops when i reaches ${b}: ${n} repetition${n > 1 ? "s" : ""}.` : "The condition is false straight away, so the process never runs.";
+  $("lpOut").textContent = Array(Math.min(n, 30)).fill("Red lorry, yellow lorry").join("\n") + (n > 30 ? `\n… (${n} times in total)` : "");
+};
+$("lpRun").click();
+$("fnRun").onclick = () => {
+  const f = $("fnS").value, v = $("fnV").value.split(",").map(x => x.trim()).filter(x => x !== "").map(Number).filter(x => !isNaN(x));
+  if (!v.length) { $("fnCode").textContent = ""; $("fnOut").textContent = "Enter some numbers, separated by commas."; return; }
+  const args = f === "round" ? [v[0]] : v;
+  $("fnCode").textContent = `console.log(Math.${f}(${args.join(", ")}));`;
+  $("fnOut").textContent = Math[f](...args);
+};
+$("fnRun").click();
+$("spRun").onclick = () => {
+  const n = $("spD").value, t = Number($("spT").value);
+  $("spCode").textContent = `function split${n}(total) {\n  let result = total / ${n};\n  return result;\n}\nconsole.log(split${n}(${t}));`;
+  $("spOut").textContent = t / Number(n);
+};
+$("spRun").click();
+$("rflRun").onclick = () => {
+  const n = Number($("rflN").value);
+  $("rflCode").textContent = `console.log(Math.round(${n}));\nconsole.log(Math.floor(${n}));`;
+  $("rflOut").textContent = `Math.round → ${Math.round(n)}\nMath.floor → ${Math.floor(n)}`;
+};
+$("rflRun").click();
+$("rdRun").onclick = () => {
+  const v = Math.random();
+  $("rdOut").textContent = `Math.random()                      → ${v}\nMath.random() * 10                 → ${v * 10}\nMath.floor(Math.random() * 10)     → ${Math.floor(v * 10)}\nMath.random() >= 0.5               → ${v >= 0.5}  (${v >= 0.5 ? "Lucky today" : "Unlucky today"})`;
+};
+$("rdRun").click();
+$("tdRun").onclick = () => {
+  const v = $("tdV").value, q = $("tdQ").value === "1";
+  $("tdCode").textContent = q ? `console.log(typeof "${v}");` : `console.log(typeof ${v});`;
+  $("tdOut").textContent = q ? "string" : (v.trim() === "" || isNaN(Number(v)) ? "Error: without quotes JavaScript expects a number (or a variable name). Use quotes for characters." : "number");
+};
+$("tdRun").click();
+$("cmRun").onclick = () => {
+  const mk = (id, t) => { const raw = $(id).value; return t === "number" ? [Number(raw), raw] : [String(raw), `"${raw}"`]; };
+  const [a, ta] = mk("cmA", $("cmAT").value), [b, tb] = mk("cmB", $("cmBT").value);
+  $("cmOut").textContent = `console.log(${ta} == ${tb});    → ${a == b}\nconsole.log(${ta} === ${tb});   → ${a === b}`;
+};
+$("cmRun").click();
+const cvShow = f => {
+  const v = $("cvV").value, r = f === "Number" ? Number(v) : String(v), shown = f === "Number" ? "NaN" : r;
+  $("cvCode").textContent = `console.log(${f}("${v}"));\nconsole.log(typeof ${f}("${v}"));`;
+  $("cvOut").textContent = `${Number.isNaN(r) ? "NaN" : r}\n${typeof r}`;
+};
+$("cvN").onclick = () => cvShow("Number"); $("cvS").onclick = () => cvShow("String"); cvShow("Number");
+const arDraw = () => {
+  const v = $("arI").value.split(",").map(x => x.trim()).filter(x => x !== "").map(Number).filter(x => !isNaN(x)), i = Number($("arX").value);
+  $("arCells").innerHTML = v.map((x, k) => `<div class="cell${k === i ? " hit" : ""}">${x}<small>[${k}]</small></div>`).join("");
+  const sum = v.reduce((a, b) => a + b, 0);
+  $("arOut").textContent = `tempList[${i}]    → ${v[i] === undefined ? "undefined (there is no box " + i + ")" : v[i]}\ntempList.length → ${v.length}\ntotal           → ${sum}\ntotal / length  → ${v.length ? sum / v.length : "-"}`;
+};
+$("arRun").onclick = arDraw; arDraw();
+const trArr = [36, 36, 26, 27, 28, 33, 36]; let trI = 0, trT = 0, trL = ["i = ?  total = 0"];
+const trDraw = () => { $("trOut").textContent = trL.join("\n"); };
+$("trN").onclick = () => {
+  if (trI >= trArr.length) { if (!trL[trL.length - 1].startsWith("Loop finished")) trL.push(`Loop finished: total = ${trT}, average = ${trT / trArr.length}`); trDraw(); return; }
+  const o = trT; trT += trArr[trI]; trL.push(`i = ${trI}  →  tempList[${trI}] = ${trArr[trI]}  →  total = ${o} + ${trArr[trI]} = ${trT}`); trI++; trDraw();
+};
+$("trR").onclick = () => { trI = 0; trT = 0; trL = ["i = ?  total = 0"]; trDraw(); };
+trDraw();
+</script>
+</body>
+</html>
